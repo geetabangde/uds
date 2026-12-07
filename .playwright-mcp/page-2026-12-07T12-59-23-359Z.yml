@@ -1,0 +1,193 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e315]:
+    - generic [ref=f1e316]:
+      - link "UDS home" [ref=f1e317]:
+        - /url: /
+        - img "UDS" [ref=f1e318]
+      - navigation "Primary navigation" [ref=f1e432]:
+        - link "Home" [ref=f1e433]:
+          - /url: /
+        - link "About" [ref=f1e434]:
+          - /url: /about
+        - link "Projects" [ref=f1e435]:
+          - /url: /projects
+        - link "Careers" [ref=f1e436]:
+          - /url: /careers
+      - button "Let's talk" [ref=f1e320]:
+        - generic [ref=f1e321]:
+          - generic [ref=f1e322]: Let's talk
+          - generic [ref=f1e327]: Say hi
+  - generic [aria-hidden]:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: "01"
+        - generic: Home
+      - link:
+        - /url: /about
+        - generic: "02"
+        - generic: About
+      - link:
+        - /url: /projects
+        - generic: "03"
+        - generic: Projects
+      - link:
+        - /url: /careers
+        - generic: "04"
+        - generic: Careers
+    - generic:
+      - generic: Unscrambled Design Studio
+      - generic: © 2025 UDS
+  - generic [aria-hidden]:
+    - dialog:
+      - generic:
+        - button:
+          - generic: CLOSE
+      - generic:
+        - generic:
+          - heading [level=2]:
+            - generic: LET'S
+            - generic: CONNECT
+        - generic:
+          - paragraph: TELL US A LITTLE BIT ABOUT YOURSELF AND WE WILL GET BACK TO YOU AS SOON AS WE CAN
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: FIRST NAME*
+            - generic:
+              - generic:
+                - button:
+                  - generic: "+91"
+                  - generic [aria-hidden]: ▾
+                - generic: CODE*
+              - generic:
+                - textbox:
+                  - /placeholder: " "
+                - generic: PHONE NUMBER*
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: EMAIL*
+            - generic:
+              - button: SUBMIT
+  - generic [ref=f1e438]:
+    - main [ref=f1e439]:
+      - generic [ref=f1e441]:
+        - generic [ref=f1e442]: Thinking & Writing
+        - heading "Ideas that move design" [level=1] [ref=f1e443]: Ideas thatmove design
+        - paragraph [ref=f1e444]: Essays, perspectives, and stories from the UDS team on architecture, design, and the built world.
+      - generic [ref=f1e446]:
+        - 'link "Designing for Climate: Architecture in an Uncertain Future Sustainability Designing for Climate: Architecture in an Uncertain Future How passive design strategies, bioclimatic analysis, and material honesty are shaping the next generation of resilient buildings. June 12, 2025 · 2 min read" [ref=f1e448]':
+          - /url: /blogs/designing-for-climate
+          - 'img "Designing for Climate: Architecture in an Uncertain Future" [ref=f1e450]'
+          - generic [ref=f1e452]:
+            - generic [ref=f1e453]: Sustainability
+            - 'heading "Designing for Climate: Architecture in an Uncertain Future" [level=2] [ref=f1e454]'
+            - paragraph [ref=f1e455]: How passive design strategies, bioclimatic analysis, and material honesty are shaping the next generation of resilient buildings.
+            - generic [ref=f1e456]:
+              - generic [ref=f1e457]: June 12, 2025
+              - generic [ref=f1e458]: ·
+              - generic [ref=f1e459]: 2 min read
+        - generic [ref=f1e460]:
+          - 'link "The New Urban Block: Density, Porosity, and Public Life Urban Design The New Urban Block: Density, Porosity, and Public Life Rethinking the city block as a device for social cohesion — how contemporary urbanism is blurring the line between public and private. May 28, 2025 · 1 min read" [ref=f1e462]':
+            - /url: /blogs/the-new-urban-block
+            - 'img "The New Urban Block: Density, Porosity, and Public Life" [ref=f1e464]'
+            - generic [ref=f1e465]:
+              - generic [ref=f1e466]: Urban Design
+              - 'heading "The New Urban Block: Density, Porosity, and Public Life" [level=3] [ref=f1e467]'
+              - paragraph [ref=f1e468]: Rethinking the city block as a device for social cohesion — how contemporary urbanism is blurring the line between public and private.
+              - generic [ref=f1e469]:
+                - generic [ref=f1e470]: May 28, 2025
+                - generic [ref=f1e471]: ·
+                - generic [ref=f1e472]: 1 min read
+          - 'link "Material Honesty: Why Exposed Structure is Having a Moment Architecture Material Honesty: Why Exposed Structure is Having a Moment From exposed concrete to raw steel, the celebration of structural systems as aesthetic expression is more than a trend — it is a philosophy. May 5, 2025 · 1 min read" [ref=f1e474]':
+            - /url: /blogs/material-honesty
+            - 'img "Material Honesty: Why Exposed Structure is Having a Moment" [ref=f1e476]'
+            - generic [ref=f1e477]:
+              - generic [ref=f1e478]: Architecture
+              - 'heading "Material Honesty: Why Exposed Structure is Having a Moment" [level=3] [ref=f1e479]'
+              - paragraph [ref=f1e480]: From exposed concrete to raw steel, the celebration of structural systems as aesthetic expression is more than a trend — it is a philosophy.
+              - generic [ref=f1e481]:
+                - generic [ref=f1e482]: May 5, 2025
+                - generic [ref=f1e483]: ·
+                - generic [ref=f1e484]: 1 min read
+          - 'link "Light as Material: The Architecture of Luminosity Interior Design Light as Material: The Architecture of Luminosity Natural light is the most powerful tool in any designer''s kit. How we design for it — and with it — defines the quality of every space we inhabit. April 17, 2025 · 1 min read" [ref=f1e486]':
+            - /url: /blogs/light-as-material
+            - 'img "Light as Material: The Architecture of Luminosity" [ref=f1e488]'
+            - generic [ref=f1e489]:
+              - generic [ref=f1e490]: Interior Design
+              - 'heading "Light as Material: The Architecture of Luminosity" [level=3] [ref=f1e491]'
+              - paragraph [ref=f1e492]: Natural light is the most powerful tool in any designer's kit. How we design for it — and with it — defines the quality of every space we inhabit.
+              - generic [ref=f1e493]:
+                - generic [ref=f1e494]: April 17, 2025
+                - generic [ref=f1e495]: ·
+                - generic [ref=f1e496]: 1 min read
+          - 'link "Landscape Urbanism: When Green Infrastructure Becomes the City Landscape Landscape Urbanism: When Green Infrastructure Becomes the City Parks, corridors, waterways, and rooftops — how landscape thinking is reshaping the very structure of contemporary cities. March 30, 2025 · 1 min read" [ref=f1e498]':
+            - /url: /blogs/landscape-urbanism
+            - 'img "Landscape Urbanism: When Green Infrastructure Becomes the City" [ref=f1e500]'
+            - generic [ref=f1e501]:
+              - generic [ref=f1e502]: Landscape
+              - 'heading "Landscape Urbanism: When Green Infrastructure Becomes the City" [level=3] [ref=f1e503]'
+              - paragraph [ref=f1e504]: Parks, corridors, waterways, and rooftops — how landscape thinking is reshaping the very structure of contemporary cities.
+              - generic [ref=f1e505]:
+                - generic [ref=f1e506]: March 30, 2025
+                - generic [ref=f1e507]: ·
+                - generic [ref=f1e508]: 1 min read
+          - 'link "Heritage and the Future: Designing with the Past Heritage Heritage and the Future: Designing with the Past Adaptive reuse is one of the most sustainable acts in architecture. How we approach existing buildings with respect and ambition. March 10, 2025 · 1 min read" [ref=f1e510]':
+            - /url: /blogs/heritage-future
+            - 'img "Heritage and the Future: Designing with the Past" [ref=f1e512]'
+            - generic [ref=f1e513]:
+              - generic [ref=f1e514]: Heritage
+              - 'heading "Heritage and the Future: Designing with the Past" [level=3] [ref=f1e515]'
+              - paragraph [ref=f1e516]: Adaptive reuse is one of the most sustainable acts in architecture. How we approach existing buildings with respect and ambition.
+              - generic [ref=f1e517]:
+                - generic [ref=f1e518]: March 10, 2025
+                - generic [ref=f1e519]: ·
+                - generic [ref=f1e520]: 1 min read
+    - contentinfo [ref=f1e521]:
+      - generic [ref=f1e522]:
+        - generic [ref=f1e523]:
+          - generic [ref=f1e524]:
+            - link "UDS home" [ref=f1e525]:
+              - /url: /
+              - img "UDS" [ref=f1e526]
+            - paragraph [ref=f1e527]: Crafting spaces thatinspire and endure.
+          - navigation "Footer navigation" [ref=f1e528]:
+            - paragraph [ref=f1e529]: Navigation
+            - list [ref=f1e530]:
+              - listitem [ref=f1e531]:
+                - link "Home" [ref=f1e532]:
+                  - /url: /
+              - listitem [ref=f1e533]:
+                - link "About" [ref=f1e534]:
+                  - /url: /about
+              - listitem [ref=f1e535]:
+                - link "Projects" [ref=f1e536]:
+                  - /url: /projects
+              - listitem [ref=f1e537]:
+                - link "Contact" [ref=f1e538]:
+                  - /url: /contact
+          - generic [ref=f1e539]:
+            - paragraph [ref=f1e540]: Follow Us
+            - list [ref=f1e541]:
+              - listitem [ref=f1e542]:
+                - link "Instagram" [ref=f1e543]:
+                  - /url: "#"
+              - listitem [ref=f1e544]:
+                - link "LinkedIn" [ref=f1e545]:
+                  - /url: "#"
+              - listitem [ref=f1e546]:
+                - link "Behance" [ref=f1e547]:
+                  - /url: "#"
+              - listitem [ref=f1e548]:
+                - link "Twitter" [ref=f1e549]:
+                  - /url: "#"
+          - generic [ref=f1e550]:
+            - paragraph [ref=f1e551]: Contact
+            - link "unscramble.ds@gmail.comudsarch.com" [ref=f1e552]:
+              - /url: mailto:careers@udsarch.com
+            - generic [ref=f1e553]: Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel,Mumbai, MH - 400013
+        - generic [ref=f1e555]:
+          - paragraph [ref=f1e556]: © 2026 UDS — Unscrambled Design Studio. All rights reserved.
+          - paragraph [ref=f1e557]: Built with passion & precision.

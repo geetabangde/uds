@@ -1,0 +1,191 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e315]:
+    - generic [ref=f1e316]:
+      - link "UDS home" [ref=f1e317]:
+        - /url: /
+        - img "UDS" [ref=f1e318]
+      - navigation "Primary navigation" [ref=f1e432]:
+        - link "Home" [ref=f1e433]:
+          - /url: /
+        - link "About" [ref=f1e434]:
+          - /url: /about
+        - link "Projects" [ref=f1e435]:
+          - /url: /projects
+        - link "Careers" [ref=f1e436]:
+          - /url: /careers
+      - button "Let's talk" [ref=f1e320]:
+        - generic [ref=f1e321]:
+          - generic [ref=f1e322]: Let's talk
+          - generic [ref=f1e327]: Say hi
+  - generic [aria-hidden]:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: "01"
+        - generic: Home
+      - link:
+        - /url: /about
+        - generic: "02"
+        - generic: About
+      - link:
+        - /url: /projects
+        - generic: "03"
+        - generic: Projects
+      - link:
+        - /url: /careers
+        - generic: "04"
+        - generic: Careers
+    - generic:
+      - generic: Unscrambled Design Studio
+      - generic: © 2025 UDS
+  - generic [aria-hidden]:
+    - dialog:
+      - generic:
+        - button:
+          - generic: CLOSE
+      - generic:
+        - generic:
+          - heading [level=2]:
+            - generic: LET'S
+            - generic: CONNECT
+        - generic:
+          - paragraph: TELL US A LITTLE BIT ABOUT YOURSELF AND WE WILL GET BACK TO YOU AS SOON AS WE CAN
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: FIRST NAME*
+            - generic:
+              - generic:
+                - button:
+                  - generic: "+91"
+                  - generic [aria-hidden]: ▾
+                - generic: CODE*
+              - generic:
+                - textbox:
+                  - /placeholder: " "
+                - generic: PHONE NUMBER*
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: EMAIL*
+            - generic:
+              - button: SUBMIT
+  - generic [ref=f1e332]:
+    - main [ref=f1e333]:
+      - article [ref=f1e334]:
+        - generic [ref=f1e335]:
+          - navigation "Breadcrumb" [ref=f1e336]:
+            - link "Home" [ref=f1e337]:
+              - /url: /
+            - generic [aria-hidden] [ref=f1e338]: /
+            - link "Blog" [ref=f1e339]:
+              - /url: /blogs
+            - generic [aria-hidden] [ref=f1e340]: /
+            - generic [ref=f1e341]: Urban Design
+          - generic [ref=f1e343]:
+            - 'heading "The New Urban Block: Density, Porosity, and Public Life" [level=1] [ref=f1e344]'
+            - paragraph [ref=f1e345]: Rethinking the city block as a device for social cohesion — how contemporary urbanism is blurring the line between public and private.
+            - generic [ref=f1e346]:
+              - generic [ref=f1e347]: UDS Editorial
+              - generic [ref=f1e348]: May 28, 2025
+              - generic [ref=f1e349]: 1 min read
+        - generic [ref=f1e350]:
+          - complementary [ref=f1e351]:
+            - navigation "In this article" [ref=f1e352]:
+              - heading "In this article" [level=2] [ref=f1e353]
+              - list [ref=f1e354]:
+                - listitem [ref=f1e355]:
+                  - link "Start at the Pavement" [ref=f1e356]:
+                    - /url: "#section-1"
+                - listitem [ref=f1e357]:
+                  - link "Design the Thresholds" [ref=f1e358]:
+                    - /url: "#section-2"
+                - listitem [ref=f1e359]:
+                  - link "Plan for Daily Use" [ref=f1e360]:
+                    - /url: "#section-3"
+            - button "Copy article link" [active] [ref=f1e361]
+            - status [ref=f1e437]: Link copied.
+          - generic [ref=f1e362]:
+            - generic [ref=f1e363]:
+              - heading "Start at the Pavement" [level=2] [ref=f1e364]
+              - paragraph [ref=f1e365]: The experience of a dense block begins at walking speed. Frequent entrances, useful ground-floor spaces and shade along the pavement make it easier to stop, linger or change direction. Drawing the street section alongside the floor plan helps reveal whether those everyday moments have enough room.
+            - generic [ref=f1e366]:
+              - heading "Design the Thresholds" [level=2] [ref=f1e367]
+              - paragraph [ref=f1e368]: An open passage can connect two streets, while a shared courtyard can give residents somewhere quieter to gather. The design needs to show where each space begins and who can use it. Changes in paving, planting and level can make these thresholds legible without adding a gate at every boundary.
+            - generic [ref=f1e369]:
+              - heading "Plan for Daily Use" [level=2] [ref=f1e370]
+              - paragraph [ref=f1e371]: A block works differently during a morning delivery, a school pickup and an evening walk. Testing these situations early helps place loading areas, seating and entrances so that the same street can support several routines without conflict.
+      - region "More from the blog" [ref=f1e372]:
+        - generic [ref=f1e373]:
+          - generic [ref=f1e374]:
+            - heading "More from the blog" [level=2] [ref=f1e375]
+            - link "View all articles" [ref=f1e376]:
+              - /url: /blogs
+              - text: View all articles
+              - generic [aria-hidden] [ref=f1e377]: ↗
+          - generic [ref=f1e378]:
+            - link [ref=f1e379]:
+              - /url: /blogs/designing-for-climate
+              - generic [ref=f1e380]:
+                - paragraph [ref=f1e381]: Sustainability
+                - 'heading "Designing for Climate: Architecture in an Uncertain Future" [level=3] [ref=f1e382]'
+                - generic [aria-hidden] [ref=f1e383]: ↗
+            - link [ref=f1e384]:
+              - /url: /blogs/material-honesty
+              - generic [ref=f1e385]:
+                - paragraph [ref=f1e386]: Architecture
+                - 'heading "Material Honesty: Why Exposed Structure is Having a Moment" [level=3] [ref=f1e387]'
+                - generic [aria-hidden] [ref=f1e388]: ↗
+            - link [ref=f1e389]:
+              - /url: /blogs/light-as-material
+              - generic [ref=f1e390]:
+                - paragraph [ref=f1e391]: Interior Design
+                - 'heading "Light as Material: The Architecture of Luminosity" [level=3] [ref=f1e392]'
+                - generic [aria-hidden] [ref=f1e393]: ↗
+    - contentinfo [ref=f1e394]:
+      - generic [ref=f1e395]:
+        - generic [ref=f1e396]:
+          - generic [ref=f1e397]:
+            - link "UDS home" [ref=f1e398]:
+              - /url: /
+              - img "UDS" [ref=f1e399]
+            - paragraph [ref=f1e400]: Crafting spaces thatinspire and endure.
+          - navigation "Footer navigation" [ref=f1e401]:
+            - paragraph [ref=f1e402]: Navigation
+            - list [ref=f1e403]:
+              - listitem [ref=f1e404]:
+                - link "Home" [ref=f1e405]:
+                  - /url: /
+              - listitem [ref=f1e406]:
+                - link "About" [ref=f1e407]:
+                  - /url: /about
+              - listitem [ref=f1e408]:
+                - link "Projects" [ref=f1e409]:
+                  - /url: /projects
+              - listitem [ref=f1e410]:
+                - link "Contact" [ref=f1e411]:
+                  - /url: /contact
+          - generic [ref=f1e412]:
+            - paragraph [ref=f1e413]: Follow Us
+            - list [ref=f1e414]:
+              - listitem [ref=f1e415]:
+                - link "Instagram" [ref=f1e416]:
+                  - /url: "#"
+              - listitem [ref=f1e417]:
+                - link "LinkedIn" [ref=f1e418]:
+                  - /url: "#"
+              - listitem [ref=f1e419]:
+                - link "Behance" [ref=f1e420]:
+                  - /url: "#"
+              - listitem [ref=f1e421]:
+                - link "Twitter" [ref=f1e422]:
+                  - /url: "#"
+          - generic [ref=f1e423]:
+            - paragraph [ref=f1e424]: Contact
+            - link "unscramble.ds@gmail.comudsarch.com" [ref=f1e425]:
+              - /url: mailto:careers@udsarch.com
+            - generic [ref=f1e426]: Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel,Mumbai, MH - 400013
+        - generic [ref=f1e428]:
+          - paragraph [ref=f1e429]: © 2026 UDS — Unscrambled Design Studio. All rights reserved.
+          - paragraph [ref=f1e430]: Built with passion & precision.

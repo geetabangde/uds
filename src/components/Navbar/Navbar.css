@@ -1,0 +1,430 @@
+/* ══════════════════════════════════════════
+   NAVBAR  — Yodezeen style
+   Transparent white over hero → frosted solid on scroll
+══════════════════════════════════════════ */
+
+.yn-nav {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 900;
+    color: #ffffff;
+    transition:
+        background 0.45s ease,
+        border-color 0.45s ease,
+        color 0.35s ease,
+        opacity 0.9s var(--expo),
+        transform 0.9s var(--expo);
+    border-bottom: 1px solid transparent;
+}
+
+.yn-nav--hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.yn-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 130px;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.48) 0%,
+        rgba(0, 0, 0, 0.18) 58%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+    z-index: 0;
+}
+
+.yn-nav--solid {
+    background: rgba(245, 241, 232, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom-color: var(--border);
+    color: rgb(0, 0, 0);
+}
+
+.yn-nav--open {
+    background: var(--bg) !important;
+    border-bottom-color: var(--border) !important;
+    color: rgb(0, 0, 0) !important;
+}
+
+.yn-nav--solid::before,
+.yn-nav--open::before {
+    opacity: 0;
+}
+
+.yn-nav__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    height: 100px;
+    padding: 0 48px;
+}
+
+/* Logo */
+.yn-nav__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+    z-index: 1001;
+    position: relative;
+    margin-left: -14px;
+    margin-right: -10px;
+    transition: opacity 0.3s ease;
+}
+
+.yn-nav__logo-img {
+    display: block;
+    width: 78px;
+    height: auto;
+    object-fit: contain;
+    transform: translateY(2px);
+    transition: filter 0.35s ease;
+}
+
+.yn-nav--solid .yn-nav__logo-img,
+.yn-nav--open .yn-nav__logo-img {
+    filter: brightness(0.09);
+}
+
+.yn-nav__logo:hover {
+    opacity: 0.72;
+}
+
+/* Evenly distributed center navigation */
+.yn-nav__center {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.yn-nav__link {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: currentColor;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.25s;
+    white-space: nowrap;
+}
+
+.yn-nav:not(.yn-nav--solid):not(.yn-nav--open) .yn-nav__link,
+.yn-nav:not(.yn-nav--solid):not(.yn-nav--open) .yn-nav__cta {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.28);
+}
+
+.yn-nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: width 0.38s var(--expo);
+}
+
+.yn-nav__link:hover,
+.yn-nav__link.is-active {
+    opacity: 1;
+}
+
+.yn-nav__link:hover::after,
+.yn-nav__link.is-active::after {
+    width: 100%;
+}
+
+/* Right */
+.yn-nav__right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 24px;
+    z-index: 1001;
+    position: relative;
+}
+
+.yn-nav__cta {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: currentColor;
+    white-space: nowrap;
+    padding: 0;
+    background: none;
+    border: none;
+    transition: color 0.3s ease, opacity 0.25s ease;
+}
+
+.yn-nav__cta-track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    height: 26px;
+}
+
+.yn-nav__cta-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.38s var(--expo), opacity 0.28s ease;
+}
+
+.yn-nav__cta-state--hover {
+    position: absolute;
+    inset: 0;
+    justify-content: flex-start;
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+.yn-nav__cta:hover .yn-nav__cta-state--default,
+.yn-nav__cta:focus-visible .yn-nav__cta-state--default,
+.yn-nav__cta.is-active .yn-nav__cta-state--default {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.yn-nav__cta:hover .yn-nav__cta-state--hover,
+.yn-nav__cta:focus-visible .yn-nav__cta-state--hover,
+.yn-nav__cta.is-active .yn-nav__cta-state--hover {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.yn-nav__cta-label {
+    position: relative;
+    line-height: 1;
+}
+
+.yn-nav__cta-plus {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 0.42s var(--expo);
+}
+
+.yn-nav__cta-plus--left {
+    transform: rotate(-90deg);
+}
+
+.yn-nav__cta:hover .yn-nav__cta-plus--left,
+.yn-nav__cta:focus-visible .yn-nav__cta-plus--left,
+.yn-nav__cta.is-active .yn-nav__cta-plus--left {
+    transform: rotate(0deg);
+}
+
+/* Burger */
+.yn-burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 30px;
+    height: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.yn-burger span {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.42s var(--expo), opacity 0.25s ease, width 0.3s ease, background 0.3s ease;
+    transform-origin: center;
+}
+
+.yn-burger__top {
+    width: 100%;
+}
+
+.yn-burger__mid {
+    width: 100%;
+}
+
+.yn-burger__bot {
+    width: 55%;
+}
+
+.yn-burger--open .yn-burger__top {
+    transform: translateY(6.5px) rotate(45deg);
+}
+
+.yn-burger--open .yn-burger__mid {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.yn-burger--open .yn-burger__bot {
+    width: 100%;
+    transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* ══════════════════════════════════════════
+   FULLSCREEN MENU
+══════════════════════════════════════════ */
+.yn-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 899;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.72s var(--expo);
+    pointer-events: none;
+}
+
+.yn-menu--open {
+    clip-path: inset(0 0 0% 0);
+    pointer-events: all;
+}
+
+.yn-menu__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 90px 48px 40px;
+    gap: 0;
+}
+
+.yn-menu__item {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.48s var(--expo),
+        transform 0.48s var(--expo),
+        color 0.22s ease;
+    transition-delay: calc(var(--i) * 0.05s + 0.12s);
+    text-decoration: none;
+}
+
+.yn-menu--open .yn-menu__item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.yn-menu__item:hover,
+.yn-menu__item.is-active {
+    color: var(--green);
+}
+
+.yn-menu__num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    min-width: 30px;
+}
+
+.yn-menu__label {
+    font-size: clamp(24px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    transition: color 0.22s;
+}
+
+.yn-menu__item:hover .yn-menu__label,
+.yn-menu__item.is-active .yn-menu__label {
+    color: var(--green);
+}
+
+.yn-menu__foot {
+    padding: 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 0.4s ease 0.45s;
+}
+
+.yn-menu--open .yn-menu__foot {
+    opacity: 1;
+}
+
+@media (max-width: 1024px) {
+    .yn-nav__inner {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+    }
+
+    .yn-nav__center {
+        display: none;
+    }
+
+    .yn-burger {
+        display: flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .yn-nav__inner {
+        padding: 0 20px;
+    }
+
+    .yn-nav__logo {
+        margin-left: -10px;
+        margin-right: 0;
+    }
+
+    .yn-nav__logo-img {
+        width: 68px;
+    }
+
+    .yn-nav__right {
+        gap: 16px;
+    }
+
+    .yn-nav__cta {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+    }
+
+    .yn-nav__cta-state {
+        gap: 10px;
+    }
+
+    .yn-nav__cta-plus {
+        width: 14px;
+        height: 14px;
+    }
+
+    .yn-menu__body {
+        padding: 80px 20px 40px;
+    }
+
+    .yn-menu__foot {
+        padding: 20px;
+    }
+}

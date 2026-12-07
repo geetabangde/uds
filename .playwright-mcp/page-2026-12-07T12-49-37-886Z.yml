@@ -1,0 +1,361 @@
+- generic [ref=e2]:
+  - banner [aria-hidden]:
+    - generic:
+      - link:
+        - /url: /
+      - navigation:
+        - link:
+          - /url: /
+          - text: Home
+        - link:
+          - /url: /about
+          - text: About
+        - link:
+          - /url: /projects
+          - text: Projects
+        - link:
+          - /url: /careers
+          - text: Careers
+      - generic:
+        - button:
+          - generic:
+            - generic: Let's talk
+            - generic [aria-hidden]:
+              - generic: Say hi
+  - generic [aria-hidden]:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: "01"
+        - generic: Home
+      - link:
+        - /url: /about
+        - generic: "02"
+        - generic: About
+      - link:
+        - /url: /projects
+        - generic: "03"
+        - generic: Projects
+      - link:
+        - /url: /careers
+        - generic: "04"
+        - generic: Careers
+    - generic:
+      - generic: Unscrambled Design Studio
+      - generic: © 2025 UDS
+  - generic [aria-hidden]:
+    - dialog:
+      - generic:
+        - button:
+          - generic: CLOSE
+      - generic:
+        - generic:
+          - heading [level=2]:
+            - generic: LET'S
+            - generic: CONNECT
+        - generic:
+          - paragraph: TELL US A LITTLE BIT ABOUT YOURSELF AND WE WILL GET BACK TO YOU AS SOON AS WE CAN
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: FIRST NAME*
+            - generic:
+              - generic:
+                - button:
+                  - generic: "+91"
+                  - generic [aria-hidden]: ▾
+                - generic: CODE*
+              - generic:
+                - textbox:
+                  - /placeholder: " "
+                - generic: PHONE NUMBER*
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: EMAIL*
+            - generic:
+              - button: SUBMIT
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [aria-hidden]:
+        - generic:
+          - generic: U
+          - generic: D
+          - generic: S
+          - generic: A
+          - generic: R
+          - generic: C
+          - generic: H
+          - generic: I
+          - generic: T
+          - generic: E
+          - generic: C
+          - generic: T
+          - generic: S
+          - generic: L
+          - generic: L
+          - generic: P
+        - generic:
+          - link:
+            - /url: /portfolio
+            - text: VIEW ALL PROJECTS
+          - generic [aria-hidden]:
+            - generic: SCROLL
+    - generic [ref=e11]:
+      - generic [ref=e14]:
+        - generic [ref=e15]: WE
+        - generic [ref=e16]: DESIGN
+        - generic [ref=e17]: BESPOKE
+        - generic [ref=e18]: SPACES
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - img "Unscrambled Design Studio Lobby" [ref=e22]
+          - generic [ref=e23]:
+            - generic [ref=e24]: ARCHITECTURE & INTERIOR
+            - generic [ref=e25]: UNSCRAMBLED DESIGN STUDIO
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - text: "8"
+              - generic [ref=e29]: +
+            - generic [ref=e30]:
+              - generic [ref=e31]: YEARS
+              - generic [ref=e32]: EXPERIENCE
+          - generic [ref=e33]:
+            - generic [ref=e34]:
+              - text: "50"
+              - generic [ref=e35]: +
+            - generic [ref=e36]:
+              - generic [ref=e37]: PROJECTS
+              - generic [ref=e38]: COMPLETED & ONGOING
+          - generic [ref=e39]:
+            - generic [ref=e40]:
+              - text: 10M
+              - generic [ref=e41]: +
+            - generic [ref=e42]:
+              - generic [ref=e43]: TOTAL SQ. AREA
+              - generic [ref=e44]: ARCHITECTURE
+          - generic [ref=e45]:
+            - generic [ref=e46]:
+              - text: 15M
+              - generic [ref=e47]: +
+            - generic [ref=e48]:
+              - generic [ref=e49]: TOTAL SQ. AREA
+              - generic [ref=e50]: INTERIOR
+        - generic [ref=e51]:
+          - img "Kachna Hotel" [ref=e53]
+          - generic [ref=e54]:
+            - generic [ref=e55]: HOSPITALITY
+            - generic [ref=e56]: KACHNA HOTEL
+            - link "READ MORE" [ref=e57]:
+              - /url: /projects
+    - generic [ref=e60]:
+      - generic [ref=e62]:
+        - generic [ref=e63]:
+          - generic [ref=e64]: Selected Work
+          - heading "OUR PROJECTS" [level=2] [ref=e65]
+        - link "VIEW ALL" [ref=e66]:
+          - /url: /projects
+      - generic [ref=e69]:
+        - link "THE LEGEND 01 INTERIOR THE LEGEND LOBBY" [ref=e70]:
+          - /url: /projects
+          - img "THE LEGEND" [ref=e72]
+          - generic [ref=e74]:
+            - generic [ref=e75]: "01"
+            - generic [ref=e76]:
+              - generic [ref=e77]: INTERIOR
+              - heading "THE LEGEND LOBBY" [level=3] [ref=e78]: THE LEGENDLOBBY
+        - link "SAHIL ELEGANT 02 ARCHITECTURE SAHIL ELEGANT TOWER" [ref=e82]:
+          - /url: /projects
+          - img "SAHIL ELEGANT" [ref=e84]
+          - generic [ref=e86]:
+            - generic [ref=e87]: "02"
+            - generic [ref=e88]:
+              - generic [ref=e89]: ARCHITECTURE
+              - heading "SAHIL ELEGANT TOWER" [level=3] [ref=e90]: SAHIL ELEGANTTOWER
+        - link "JUNOMONTENA 03 LANDSCAPE JUNOMONTENA COURTYARD" [ref=e94]:
+          - /url: /projects
+          - img "JUNOMONTENA" [ref=e96]
+          - generic [ref=e98]:
+            - generic [ref=e99]: "03"
+            - generic [ref=e100]:
+              - generic [ref=e101]: LANDSCAPE
+              - heading "JUNOMONTENA COURTYARD" [level=3] [ref=e102]: JUNOMONTENACOURTYARD
+        - link "SR SQUARE 04 COMMERCIAL SR SQUARE FACADE" [ref=e106]:
+          - /url: /projects
+          - img "SR SQUARE" [ref=e108]
+          - generic [ref=e110]:
+            - generic [ref=e111]: "04"
+            - generic [ref=e112]:
+              - generic [ref=e113]: COMMERCIAL
+              - heading "SR SQUARE FACADE" [level=3] [ref=e114]: SR SQUAREFACADE
+        - link "BLOWHOT 05 COMMERCIAL BLOWHOT GALLERY" [ref=e118]:
+          - /url: /projects
+          - img "BLOWHOT" [ref=e120]
+          - generic [ref=e122]:
+            - generic [ref=e123]: "05"
+            - generic [ref=e124]:
+              - generic [ref=e125]: COMMERCIAL
+              - heading "BLOWHOT GALLERY" [level=3] [ref=e126]: BLOWHOTGALLERY
+        - link "KACHNA HOTEL 06 HOSPITALITY KACHNA HOTEL ENTRANCE" [ref=e130]:
+          - /url: /projects
+          - img "KACHNA HOTEL" [ref=e132]
+          - generic [ref=e134]:
+            - generic [ref=e135]: "06"
+            - generic [ref=e136]:
+              - generic [ref=e137]: HOSPITALITY
+              - heading "KACHNA HOTEL ENTRANCE" [level=3] [ref=e138]: KACHNA HOTELENTRANCE
+        - link "GAURAV GARDEN 07 HOSPITALITY GAURAV GARDEN BANQUET" [ref=e142]:
+          - /url: /projects
+          - img "GAURAV GARDEN" [ref=e144]
+          - generic [ref=e146]:
+            - generic [ref=e147]: "07"
+            - generic [ref=e148]:
+              - generic [ref=e149]: HOSPITALITY
+              - heading "GAURAV GARDEN BANQUET" [level=3] [ref=e150]: GAURAV GARDENBANQUET
+    - generic [ref=e155]:
+      - generic [ref=e156]:
+        - generic [ref=e157]: What We Offer
+        - heading "OUR SERVICES" [level=2] [ref=e158]
+      - generic [ref=e159]:
+        - article [ref=e160]:
+          - link [ref=e161]:
+            - /url: /services/architecture
+            - img "ARCHITECTURE" [ref=e162]
+          - link "01 ARCHITECTURE" [ref=e163]:
+            - /url: /services/architecture
+            - generic [ref=e164]: "01"
+            - heading "ARCHITECTURE" [level=3] [ref=e165]
+          - generic [ref=e166]:
+            - link "HOSPITALITY" [ref=e167]:
+              - /url: /services/architecture
+            - link "INSTITUTIONAL" [ref=e171]:
+              - /url: /services/architecture
+            - link "CORPORATE" [ref=e175]:
+              - /url: /services/architecture
+            - link "HOMES" [ref=e179]:
+              - /url: /services/architecture
+            - link "MIXED USE" [ref=e183]:
+              - /url: /services/architecture
+            - link "RESIDENTIAL" [ref=e187]:
+              - /url: /services/architecture
+        - article [ref=e191]:
+          - link [ref=e192]:
+            - /url: /services/interior-design
+            - img "INTERIOR" [ref=e193]
+          - link "02 INTERIOR" [ref=e194]:
+            - /url: /services/interior-design
+            - generic [ref=e195]: "02"
+            - heading "INTERIOR" [level=3] [ref=e196]
+          - generic [ref=e197]:
+            - link "HOMES / APARTMENTS" [ref=e198]:
+              - /url: /services/interior-design
+            - link "WORKPLACE" [ref=e202]:
+              - /url: /services/interior-design
+            - link "HOTELS" [ref=e206]:
+              - /url: /services/interior-design
+            - link "RETAIL" [ref=e210]:
+              - /url: /services/interior-design
+            - link "LEISURE" [ref=e214]:
+              - /url: /services/interior-design
+        - article [ref=e218]:
+          - link [ref=e219]:
+            - /url: /services/landscape
+            - img "LANDSCAPE" [ref=e220]
+          - link "03 LANDSCAPE" [ref=e221]:
+            - /url: /services/landscape
+            - generic [ref=e222]: "03"
+            - heading "LANDSCAPE" [level=3] [ref=e223]
+          - generic [ref=e224]:
+            - link "PRIVATE GARDENS" [ref=e225]:
+              - /url: /services/landscape
+            - link "RESORTS & CLUBS" [ref=e229]:
+              - /url: /services/landscape
+            - link "ROOF TERRACES" [ref=e233]:
+              - /url: /services/landscape
+            - link "PUBLIC PARKS" [ref=e237]:
+              - /url: /services/landscape
+            - link "MASTERPLANS" [ref=e241]:
+              - /url: /services/landscape
+    - region "BLOG" [ref=e245]:
+      - generic [ref=e246]:
+        - generic [ref=e247]:
+          - heading "BLOG" [level=2] [ref=e248]
+          - link "View all articles" [ref=e249]:
+            - /url: /blogs
+            - text: View all articles ↗
+        - generic [ref=e250]:
+          - article [ref=e251]:
+            - link [ref=e252]:
+              - /url: /blogs/designing-for-climate
+              - generic [ref=e254]:
+                - generic [ref=e255]:
+                  - generic [ref=e256]: Sustainability
+                  - generic [ref=e257]: 8 min read
+                - 'heading "Designing for Climate: Architecture in an Uncertain Future" [level=3] [ref=e258]'
+                - generic [aria-hidden] [ref=e259]: ↗
+          - article [ref=e260]:
+            - link [ref=e261]:
+              - /url: /blogs/the-new-urban-block
+              - generic [ref=e263]:
+                - generic [ref=e264]:
+                  - generic [ref=e265]: Urban Design
+                  - generic [ref=e266]: 6 min read
+                - 'heading "The New Urban Block: Density, Porosity, and Public Life" [level=3] [ref=e267]'
+                - generic [aria-hidden] [ref=e268]: ↗
+          - article [ref=e269]:
+            - link [ref=e270]:
+              - /url: /blogs/material-honesty
+              - generic [ref=e272]:
+                - generic [ref=e273]:
+                  - generic [ref=e274]: Architecture
+                  - generic [ref=e275]: 5 min read
+                - 'heading "Material Honesty: Why Exposed Structure is Having a Moment" [level=3] [ref=e276]'
+                - generic [aria-hidden] [ref=e277]: ↗
+    - contentinfo [ref=e278]:
+      - generic [ref=e279]:
+        - generic [ref=e280]:
+          - generic [ref=e281]:
+            - link "UDS home" [ref=e282]:
+              - /url: /
+              - img "UDS" [ref=e283]
+            - paragraph [ref=e284]: Crafting spaces thatinspire and endure.
+          - navigation "Footer navigation" [ref=e285]:
+            - paragraph [ref=e286]: Navigation
+            - list [ref=e287]:
+              - listitem [ref=e288]:
+                - link "Home" [ref=e289]:
+                  - /url: /
+              - listitem [ref=e290]:
+                - link "About" [ref=e291]:
+                  - /url: /about
+              - listitem [ref=e292]:
+                - link "Projects" [ref=e293]:
+                  - /url: /projects
+              - listitem [ref=e294]:
+                - link "Contact" [ref=e295]:
+                  - /url: /contact
+          - generic [ref=e296]:
+            - paragraph [ref=e297]: Follow Us
+            - list [ref=e298]:
+              - listitem [ref=e299]:
+                - link "Instagram" [ref=e300]:
+                  - /url: "#"
+              - listitem [ref=e301]:
+                - link "LinkedIn" [ref=e302]:
+                  - /url: "#"
+              - listitem [ref=e303]:
+                - link "Behance" [ref=e304]:
+                  - /url: "#"
+              - listitem [ref=e305]:
+                - link "Twitter" [ref=e306]:
+                  - /url: "#"
+          - generic [ref=e307]:
+            - paragraph [ref=e308]: Contact
+            - link "unscramble.ds@gmail.comudsarch.com" [ref=e309]:
+              - /url: mailto:careers@udsarch.com
+            - generic [ref=e310]: Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel,Mumbai, MH - 400013
+        - generic [ref=e312]:
+          - paragraph [ref=e313]: © 2026 UDS — Unscrambled Design Studio. All rights reserved.
+          - paragraph [ref=e314]: Built with passion & precision.

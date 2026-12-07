@@ -1,0 +1,341 @@
+/* ══════════════════════════════════════
+   CAREERS PAGE
+══════════════════════════════════════ */
+
+/* ── CAREERS HERO ── */
+.careers-hero {
+    margin-top: 85px;
+    padding: 40px 0 80px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.careers-hero__content {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.careers-hero__title {
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin: 0;
+}
+
+.careers-hero__subtitle {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--grey);
+    max-width: 600px;
+    margin: 0;
+}
+
+/* ── WHY JOIN SECTION ── */
+.why-join {
+    padding: 140px 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.why-join__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 72px;
+}
+
+.why-join__title {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin: 0;
+}
+
+.why-join__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.why-join-card {
+    background: var(--bg);
+    padding: 48px 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.4s var(--expo), background 0.4s, border-color 0.4s;
+    position: relative;
+}
+
+.why-join-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.02);
+    border-color: var(--green);
+}
+
+.why-join-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--expo);
+}
+
+.why-join-card:hover::after {
+    transform: scaleX(1);
+}
+
+.why-join-card__icon {
+    font-size: 48px;
+    line-height: 1;
+}
+
+.why-join-card__title {
+    font-size: 18px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin: 0;
+    font-weight: 700;
+}
+
+.why-join-card__desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--grey);
+    margin: 0;
+}
+
+/* ── OPEN POSITIONS SECTION ── */
+.open-positions {
+    padding: 140px 0;
+    background: var(--bg);
+}
+
+.open-positions__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 72px;
+}
+
+.open-positions__title {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin: 0;
+}
+
+.open-positions__subtitle {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--grey);
+    max-width: 600px;
+    margin: 0;
+}
+
+.open-positions__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--border);
+}
+
+.position-card {
+    background: var(--bg);
+    padding: 48px 0 48px 24px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+    position: relative;
+}
+
+.position-card:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.position-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--green);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s var(--expo);
+}
+
+.position-card:hover::before {
+    transform: scaleY(1);
+}
+
+.position-card__main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    align-items: start;
+}
+
+.position-card__left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.position-card__title {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin: 0;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.position-card:hover .position-card__title {
+    color: var(--green);
+}
+
+.position-card__desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--grey);
+    margin: 0;
+}
+
+.position-card__right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-end;
+}
+
+.position-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.position-card__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--grey);
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.position-card__type {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    padding: 6px 14px;
+    border: 1px solid var(--green);
+    background: rgba(128, 128, 128, 0.1);
+}
+
+.position-card__dept {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+}
+
+.position-card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--white);
+    background: transparent;
+    border: 1px solid var(--border);
+    transition: all 0.4s var(--expo);
+}
+
+.position-card__btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+    gap: 16px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+    .careers-hero {
+        padding: 140px 0 100px;
+    }
+
+    .why-join {
+        padding: 100px 0;
+    }
+
+    .why-join__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .open-positions {
+        padding: 100px 0;
+    }
+
+    .position-card__main {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .position-card__right {
+        align-items: flex-start;
+    }
+
+    .position-card__meta {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .careers-hero {
+        padding: 120px 0 80px;
+    }
+
+    .why-join {
+        padding: 80px 0;
+    }
+
+    .why-join__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .why-join-card {
+        padding: 36px 28px;
+    }
+
+    .open-positions {
+        padding: 80px 0;
+    }
+
+    .position-card {
+        padding: 36px 0 36px 24px;
+    }
+
+    .position-card__title {
+        font-size: 20px;
+    }
+}

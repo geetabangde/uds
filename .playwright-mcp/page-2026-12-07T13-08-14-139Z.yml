@@ -1,0 +1,215 @@
+- generic [ref=e2]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "UDS home" [ref=e6]:
+        - /url: /
+        - img "UDS" [ref=e7]
+      - navigation "Primary navigation" [ref=e8]:
+        - link "Home" [ref=e9]:
+          - /url: /
+        - link "About" [ref=e10]:
+          - /url: /about
+        - link "Projects" [ref=e11]:
+          - /url: /projects
+        - link "Careers" [ref=e12]:
+          - /url: /careers
+      - button "Let's talk" [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]: Let's talk
+          - generic [ref=e21]: Say hi
+  - generic [aria-hidden]:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: "01"
+        - generic: Home
+      - link:
+        - /url: /about
+        - generic: "02"
+        - generic: About
+      - link:
+        - /url: /projects
+        - generic: "03"
+        - generic: Projects
+      - link:
+        - /url: /careers
+        - generic: "04"
+        - generic: Careers
+    - generic:
+      - generic: Unscrambled Design Studio
+      - generic: © 2025 UDS
+  - generic [aria-hidden]:
+    - dialog:
+      - generic:
+        - button:
+          - generic: CLOSE
+      - generic:
+        - generic:
+          - heading [level=2]:
+            - generic: LET'S
+            - generic: CONNECT
+        - generic:
+          - paragraph: TELL US A LITTLE BIT ABOUT YOURSELF AND WE WILL GET BACK TO YOU AS SOON AS WE CAN
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: FIRST NAME*
+            - generic:
+              - generic:
+                - button:
+                  - generic: "+91"
+                  - generic [aria-hidden]: ▾
+                - generic: CODE*
+              - generic:
+                - textbox:
+                  - /placeholder: " "
+                - generic: PHONE NUMBER*
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: EMAIL*
+            - generic:
+              - button: SUBMIT
+  - generic [ref=e22]:
+    - main [ref=e23]:
+      - generic [ref=e25]:
+        - generic [ref=e26]: About UDS
+        - heading "A multidisciplinary design studio" [level=1] [ref=e27]
+        - paragraph [ref=e28]: Architecture and interior design studio, established in 2018 and based in Mumbai & Indore.
+      - region "Studio at a glance" [ref=e29]:
+        - generic [ref=e31]:
+          - heading "Studio at a glance" [level=2] [ref=e32]
+          - generic [ref=e33]:
+            - generic [ref=e34]:
+              - term [ref=e35]: Established
+              - definition [ref=e36]: "2018"
+            - generic [ref=e37]:
+              - term [ref=e38]: Partners
+              - definition [ref=e39]: "04"
+            - generic [ref=e40]:
+              - term [ref=e41]:
+                - text: Studios
+                - generic [ref=e42]: Mumbai & Indore
+              - definition [ref=e43]: "02"
+            - generic [ref=e44]:
+              - term [ref=e45]:
+                - text: Team strength
+                - generic [ref=e46]: Architects & interior designers
+              - definition [ref=e47]: 30+
+            - generic [ref=e48]:
+              - term [ref=e49]: Projects completed & ongoing
+              - definition [ref=e50]: 50+
+            - generic [ref=e51]:
+              - term [ref=e52]:
+                - text: Cumulative area designed
+                - generic [ref=e53]: Architecture
+              - definition [ref=e54]: 10M+
+            - generic [ref=e55]:
+              - term [ref=e56]:
+                - text: Total interior sq. area
+                - generic [ref=e57]: Interior
+              - definition [ref=e58]: 15M+
+            - generic [ref=e59]:
+              - term [ref=e60]: Experience
+              - definition [ref=e61]: 8+ yrs
+      - region "A multidisciplinary design studio" [ref=e62]:
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]: About UDS
+            - heading "A multidisciplinary design studio" [level=2] [ref=e67]
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: Established in 2018, UDS Architects LLP (Unscrambled Design Studio) is a multidisciplinary architecture and interior design studio headquartered in Mumbai, with a second office in Indore. The studio works across residential, commercial, corporate, hospitality, healthcare and restoration projects, bringing together design expertise, technical knowledge and a structured approach to project delivery.
+            - paragraph [ref=e70]: Every project begins with an understanding of the client’s requirements, the site’s context and the people who will use the space. This informs an approach that balances design, functionality, materiality and long-term performance.
+            - paragraph [ref=e71]: Each UDS project develops its own character, shaped by purpose and context. Attention to detail, clear communication and a commitment to quality remain consistent throughout.
+            - paragraph [ref=e72]: Led by four partners and supported by a multidisciplinary team, UDS combines contemporary design thinking with extensive architectural experience. Its work is guided by collaboration, careful planning and the belief that good design should remain relevant and functional well beyond completion.
+      - region "A collective approach" [ref=e73]:
+        - generic [ref=e74]:
+          - generic [ref=e75]: UDS Leadership
+          - heading "A collective approach" [level=2] [ref=e76]
+          - generic [ref=e77]:
+            - paragraph [ref=e78]: UDS is led by four partners. Krati Gorani, Samarth Agrawal, Aishwarya Neema and Kamal Mehta bring together contemporary perspectives, new ideas and established architectural expertise.
+            - paragraph [ref=e79]: Krati, Samarth and Aishwarya represent a younger generation of architects with an openness to experimentation, evolving design methods and changing client expectations. Kamal Mehta complements their approach with decades of experience, particularly in navigating larger and more complex architectural projects.
+            - paragraph [ref=e80]: The partners remain closely involved in the studio’s work, contributing their individual strengths to design development, planning, client relationships and project delivery.
+          - list [ref=e81]:
+            - listitem [ref=e82]:
+              - generic [aria-hidden] [ref=e83]: "01"
+              - heading "Krati Gorani" [level=3] [ref=e84]
+            - listitem [ref=e85]:
+              - generic [aria-hidden] [ref=e86]: "02"
+              - heading "Samarth Agrawal" [level=3] [ref=e87]
+            - listitem [ref=e88]:
+              - generic [aria-hidden] [ref=e89]: "03"
+              - heading "Aishwarya Neema" [level=3] [ref=e90]
+            - listitem [ref=e91]:
+              - generic [aria-hidden] [ref=e92]: "04"
+              - heading "Kamal Mehta" [level=3] [ref=e93]
+      - generic [ref=e95]:
+        - region "Designed for people and purpose" [ref=e96]:
+          - generic [ref=e97]: UDS Design Philosophy
+          - heading "Designed for people and purpose" [level=2] [ref=e98]
+          - generic [ref=e99]:
+            - paragraph [ref=e100]: At UDS, design is guided by the belief that a space should respond to the people who use it and the purpose it serves. Every project begins with its own requirements, opportunities and constraints. The studio explores solutions that reflect the client’s aspirations while remaining sensitive to context, function and everyday use.
+            - paragraph [ref=e101]: Material selection, spatial planning, proportion and detailing are considered with equal care. The studio places particular emphasis on longevity, creating architecture and interiors that can stay in use without frequent changes or unnecessary maintenance.
+            - paragraph [ref=e102]: This thinking extends to furniture, furnishings and finishes, where durability, comfort and lasting relevance are as important as visual appeal.
+            - paragraph [ref=e103]: The objective is to create spaces that feel personal and natural to their users, while remaining practical, adaptable and relevant over time.
+        - region "From brief to completion" [ref=e104]:
+          - generic [ref=e105]: How we work
+          - heading "From brief to completion" [level=2] [ref=e106]
+          - generic [ref=e107]:
+            - paragraph [ref=e108]: UDS follows a collaborative approach that brings together design, technical planning and project coordination. The process begins with understanding the client’s brief, expectations and site requirements. Research, planning and design development follow, with ideas evaluated for functionality, aesthetic direction and practical feasibility.
+            - paragraph [ref=e109]: Clients remain involved throughout the process, with direct access to the partners and regular communication at important stages. The studio’s involvement extends to detailed drawings, material selection, consultant coordination, necessary approvals and site supervision through to completion. Defined responsibilities, internal systems and project tracking support coordination between teams and help keep work on schedule and up to standard.
+            - paragraph [ref=e110]: For UDS, a successful project is shaped as much by the process of creating it as by the finished space.
+        - region "New ideas, established expertise" [ref=e111]:
+          - generic [ref=e112]: The UDS approach
+          - heading "New ideas, established expertise" [level=2] [ref=e113]
+          - generic [ref=e114]:
+            - paragraph [ref=e115]: UDS brings together the curiosity and fresh thinking of a younger design team with the experience required to manage projects of different scales and complexities. Its multidisciplinary structure allows architecture and interiors to be developed collaboratively, with a shared understanding of the project’s larger objectives and finer details.
+            - paragraph [ref=e116]: Direct involvement from the partners, attention to client requirements and a structured approach to execution are central to how the studio operates. This allows UDS to explore new ideas while meeting the practical responsibilities of design and delivery.
+            - paragraph [ref=e117]: The studio’s focus remains on creating work that is purposeful, well-resolved and built to last.
+    - contentinfo [ref=e118]:
+      - generic [ref=e119]:
+        - generic [ref=e120]:
+          - generic [ref=e121]:
+            - link "UDS home" [ref=e122]:
+              - /url: /
+              - img "UDS" [ref=e123]
+            - paragraph [ref=e124]: Crafting spaces thatinspire and endure.
+          - navigation "Footer navigation" [ref=e125]:
+            - paragraph [ref=e126]: Navigation
+            - list [ref=e127]:
+              - listitem [ref=e128]:
+                - link "Home" [ref=e129]:
+                  - /url: /
+              - listitem [ref=e130]:
+                - link "About" [ref=e131]:
+                  - /url: /about
+              - listitem [ref=e132]:
+                - link "Projects" [ref=e133]:
+                  - /url: /projects
+              - listitem [ref=e134]:
+                - link "Contact" [ref=e135]:
+                  - /url: /contact
+          - generic [ref=e136]:
+            - paragraph [ref=e137]: Follow Us
+            - list [ref=e138]:
+              - listitem [ref=e139]:
+                - link "Instagram" [ref=e140]:
+                  - /url: "#"
+              - listitem [ref=e141]:
+                - link "LinkedIn" [ref=e142]:
+                  - /url: "#"
+              - listitem [ref=e143]:
+                - link "Behance" [ref=e144]:
+                  - /url: "#"
+              - listitem [ref=e145]:
+                - link "Twitter" [ref=e146]:
+                  - /url: "#"
+          - generic [ref=e147]:
+            - paragraph [ref=e148]: Contact
+            - link "unscramble.ds@gmail.comudsarch.com" [ref=e149]:
+              - /url: mailto:careers@udsarch.com
+            - generic [ref=e150]: Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel,Mumbai, MH - 400013
+        - generic [ref=e152]:
+          - paragraph [ref=e153]: © 2026 UDS — Unscrambled Design Studio. All rights reserved.
+          - paragraph [ref=e154]: Built with passion & precision.

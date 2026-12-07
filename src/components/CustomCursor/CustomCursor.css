@@ -1,0 +1,51 @@
+/* Hide default cursor on desktop */
+@media (pointer: fine) {
+    * {
+        cursor: none !important;
+    }
+}
+
+/* ── Dot ── */
+.c-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.3s ease, background 0.25s ease, transform 0.05s linear, scale 0.2s ease;
+    scale: 1;
+}
+
+.c-dot.is-hovering {
+    opacity: 0;
+}
+
+/* ── Ring ── */
+.c-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid rgba(23, 23, 23, 0.55);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    opacity: 0;
+    will-change: transform, width, height;
+    transition:
+        opacity 0.3s ease,
+        border-color 0.25s ease,
+        width 0.35s var(--expo),
+        height 0.35s var(--expo);
+}
+
+.c-ring.is-hovering {
+    border-color: #171717;
+}

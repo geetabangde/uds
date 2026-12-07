@@ -1,0 +1,71 @@
+- generic [ref=e2]:
+  - banner [ref=e316]:
+    - generic [ref=e317]:
+      - link "UDS home" [ref=e318]:
+        - /url: /
+        - img "UDS" [ref=e319]
+      - generic [ref=e320]:
+        - button "Let's talk" [ref=e321]:
+          - generic [ref=e322]:
+            - generic [ref=e323]: Let's talk
+            - generic [ref=e328]: Say hi
+        - button "Open menu" [ref=e329]
+  - generic [aria-hidden]:
+    - navigation:
+      - link:
+        - /url: /
+        - generic: "01"
+        - generic: Home
+      - link:
+        - /url: /about
+        - generic: "02"
+        - generic: About
+      - link:
+        - /url: /projects
+        - generic: "03"
+        - generic: Projects
+      - link:
+        - /url: /careers
+        - generic: "04"
+        - generic: Careers
+    - generic:
+      - generic: Unscrambled Design Studio
+      - generic: © 2025 UDS
+  - generic [aria-hidden]:
+    - dialog:
+      - generic:
+        - button:
+          - generic: CLOSE
+      - generic:
+        - generic:
+          - heading [level=2]:
+            - generic: LET'S
+            - generic: CONNECT
+        - generic:
+          - paragraph: TELL US A LITTLE BIT ABOUT YOURSELF AND WE WILL GET BACK TO YOU AS SOON AS WE CAN
+          - generic:
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: FIRST NAME*
+            - generic:
+              - generic:
+                - button:
+                  - generic: "+91"
+                  - generic [aria-hidden]: ▾
+                - generic: CODE*
+              - generic:
+                - textbox:
+                  - /placeholder: " "
+                - generic: PHONE NUMBER*
+            - generic:
+              - textbox:
+                - /placeholder: " "
+              - generic: EMAIL*
+            - generic:
+              - button: SUBMIT
+  - generic [ref=e334]:
+    - heading "404" [level=1] [ref=e335]
+    - paragraph [ref=e336]: Page Coming Soon
+    - link "Back to Home" [ref=e337]:
+      - /url: /
