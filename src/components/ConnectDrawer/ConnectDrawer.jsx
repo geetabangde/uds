@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ENQUIRY_EMAIL, sendMail } from '../../utils/sendMail'
 import './ConnectDrawer.css'
 
 const COUNTRY_CODES = [
@@ -59,11 +60,16 @@ const INITIAL_FORM = {
     email: '',
 }
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const REQUIRED = 'Is a required field'
+
 export default function ConnectDrawer({ open, onClose }) {
     const [form, setForm] = useState(INITIAL_FORM)
     const [codeOpen, setCodeOpen] = useState(false)
     const [submitting, setSubmitting] = useState(false)
     const [submitted, setSubmitted] = useState(false)
+    const [showErrors, setShowErrors] = useState(false)
+    const [sendError, setSendError] = useState('')
     const firstInputRef = useRef(null)
     const phoneInputRef = useRef(null)
     const codeWrapRef = useRef(null)
@@ -71,6 +77,8 @@ export default function ConnectDrawer({ open, onClose }) {
     useEffect(() => {
         if (!open) {
             setCodeOpen(false)
+            setShowErrors(false)
+            setSendError('')
             return
         }
 
@@ -126,14 +134,37 @@ export default function ConnectDrawer({ open, onClose }) {
         phoneInputRef.current?.focus()
     }
 
-    const handleSubmit = (e) => {
+    const email = form.email.trim()
+    const errors = {
+        firstName: form.firstName.trim() ? '' : REQUIRED,
+        phone: form.phone.trim() ? '' : REQUIRED,
+        email: !email ? REQUIRED : EMAIL_PATTERN.test(email) ? '' : 'Enter a valid email',
+    }
+    const hasErrors = Object.values(errors).some(Boolean)
+    // Messages appear after the first submit attempt and clear as fields are filled
+    const shown = (name) => (showErrors ? errors[name] : '')
+
+    const handleSubmit = async (e) => {
         e.preventDefault()
+        setShowErrors(hasErrors)
+        setSendError('')
+        if (hasErrors) return
+
         setSubmitting(true)
-        setTimeout(() => {
-            setSubmitting(false)
+        try {
+            await sendMail('New enquiry from the UDS website', {
+                'First name': form.firstName.trim(),
+                Phone: `${form.code} ${form.phone.trim()}`,
+                email,
+            })
             setSubmitted(true)
             setForm(INITIAL_FORM)
-        }, 650)
+        } catch (error) {
+            console.warn(error)
+            setSendError(`Could not send. Please email ${ENQUIRY_EMAIL}`)
+        } finally {
+            setSubmitting(false)
+        }
     }
 
     const handleClose = () => {
@@ -153,10 +184,24 @@ export default function ConnectDrawer({ open, onClose }) {
             <aside
                 className={`cd-panel${open ? ' cd-panel--open' : ''}`}
                 role="dialog"
+                data-lenis-prevent
                 aria-modal="true"
                 aria-labelledby="cd-heading"
             >
                 <div className="cd-top">
+                    <a
+                        className="cd-profile"
+                        href={`${import.meta.env.BASE_URL}UDS-Company-Profile.pdf`}
+                        download="UDS-Company-Profile.pdf"
+                        tabIndex={open ? 0 : -1}
+                    >
+                        <span>DOWNLOAD PROFILE</span>
+                        <span className="cd-close__icon" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <path d="M6 1.5v8M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </span>
+                    </a>
                     <button
                         type="button"
                         className="cd-close"
@@ -181,7 +226,7 @@ export default function ConnectDrawer({ open, onClose }) {
                 <div className="cd-grid">
                     <div className="cd-left">
                         <h2 id="cd-heading" className="cd__big">
-                            <span>LET&apos;S</span>
+                            <span>LET&rsquo;S</span>
                             <span>CONNECT</span>
                         </h2>
                     </div>
@@ -206,8 +251,8 @@ export default function ConnectDrawer({ open, onClose }) {
                                 </button>
                             </div>
                         ) : (
-                            <form className="cd-form" onSubmit={handleSubmit}>
-                                <div className={`cd__field${form.firstName ? ' cd-field--filled' : ''}`}>
+                            <form className="cd-form" onSubmit={handleSubmit} noValidate>
+                                <div className={`cd__field${form.firstName ? ' cd-field--filled' : ''}${shown('firstName') ? ' cd-field--error' : ''}`}>
                                     <input
                                         ref={firstInputRef}
                                         id="cd-first-name"
@@ -219,8 +264,11 @@ export default function ConnectDrawer({ open, onClose }) {
                                         placeholder=" "
                                         tabIndex={open ? 0 : -1}
                                         autoComplete="given-name"
+                                        aria-invalid={!!shown('firstName')}
+                                        aria-describedby={shown('firstName') ? 'cd-first-name-error' : undefined}
                                     />
                                     <label htmlFor="cd-first-name">FIRST NAME*</label>
+                                    {shown('firstName') && <span id="cd-first-name-error" className="cd-field__error">{shown('firstName')}</span>}
                                 </div>
 
                                 <div className="cd-row" ref={codeWrapRef}>
@@ -238,14 +286,12 @@ export default function ConnectDrawer({ open, onClose }) {
                                             tabIndex={open ? 0 : -1}
                                         >
                                             <span>{form.code}</span>
-                                            <span className="cd-select-arrow" aria-hidden="true">
-                                                ▾
-                                            </span>
+                                            <span className="cd-select-arrow" aria-hidden="true" />
                                         </button>
                                         <label htmlFor="cd-code">CODE*</label>
                                     </div>
 
-                                    <div className={`cd__field${form.phone ? ' cd-field--filled' : ''}`}>
+                                    <div className={`cd__field${form.phone ? ' cd-field--filled' : ''}${shown('phone') ? ' cd-field--error' : ''}`}>
                                         <input
                                             ref={phoneInputRef}
                                             id="cd-phone"
@@ -257,8 +303,11 @@ export default function ConnectDrawer({ open, onClose }) {
                                             placeholder=" "
                                             tabIndex={open ? 0 : -1}
                                             autoComplete="tel-national"
+                                            aria-invalid={!!shown('phone')}
+                                        aria-describedby={shown('phone') ? 'cd-phone-error' : undefined}
                                         />
                                         <label htmlFor="cd-phone">PHONE NUMBER*</label>
+                                        {shown('phone') && <span id="cd-phone-error" className="cd-field__error">{shown('phone')}</span>}
                                     </div>
 
                                     {codeOpen && (
@@ -297,7 +346,7 @@ export default function ConnectDrawer({ open, onClose }) {
                                     )}
                                 </div>
 
-                                <div className={`cd__field${form.email ? ' cd-field--filled' : ''}`}>
+                                <div className={`cd__field${form.email ? ' cd-field--filled' : ''}${shown('email') ? ' cd-field--error' : ''}`}>
                                     <input
                                         id="cd-email"
                                         name="email"
@@ -308,14 +357,21 @@ export default function ConnectDrawer({ open, onClose }) {
                                         placeholder=" "
                                         tabIndex={open ? 0 : -1}
                                         autoComplete="email"
+                                        aria-invalid={!!shown('email')}
+                                        aria-describedby={shown('email') ? 'cd-email-error' : undefined}
                                     />
                                     <label htmlFor="cd-email">EMAIL*</label>
+                                    {shown('email') && <span id="cd-email-error" className="cd-field__error">{shown('email')}</span>}
                                 </div>
 
                                 <div className="cd-actions">
+                                    {sendError && <p className="cd-actions__hint" role="alert">{sendError}</p>}
+                                    {showErrors && hasErrors && (
+                                        <p className="cd-actions__hint" role="alert">Complete all fields to continue</p>
+                                    )}
                                     <button
                                         type="submit"
-                                        className="cd-submit"
+                                        className={`cd-submit${showErrors && hasErrors ? ' cd-submit--error' : ''}`}
                                         disabled={submitting}
                                         tabIndex={open ? 0 : -1}
                                     >

@@ -5,52 +5,60 @@
 /* ── CAREERS HERO ── */
 .careers-hero {
     margin-top: 85px;
-    padding: 40px 0 80px;
+    padding: 40px 0 72px;
     background: var(--bg);
-    border-bottom: 1px solid var(--border);
 }
 
 .careers-hero__content {
-    max-width: 900px;
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
+.careers-hero .small-label,
+.why-join .small-label,
+.open-positions .small-label {
+    margin-bottom: 12px;
+}
+
+.careers-hero .small-label {
+    margin-bottom: 8px;
+}
+
 .careers-hero__title {
-    font-size: clamp(48px, 8vw, 88px);
+    font-size: clamp(36px, 4vw, 57px);
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     color: var(--white);
     margin: 0;
 }
 
 .careers-hero__subtitle {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.7;
     color: var(--grey);
-    max-width: 600px;
+    max-width: 620px;
     margin: 0;
+    font-weight: 400;
 }
 
 /* ── WHY JOIN SECTION ── */
 .why-join {
-    padding: 140px 0;
+    padding: var(--space-section) 0;
     background: var(--bg);
-    border-bottom: 1px solid var(--border);
 }
 
 .why-join__head {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-bottom: 72px;
+    margin-bottom: 56px;
 }
 
 .why-join__title {
     font-size: clamp(36px, 5vw, 64px);
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     color: var(--white);
     margin: 0;
 }
@@ -58,24 +66,22 @@
 .why-join__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    gap: 56px 48px;
 }
 
 .why-join-card {
-    background: var(--bg);
-    padding: 48px 40px;
-    border: 1px solid var(--border);
+    background: none;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 12px;
     transition: transform 0.4s var(--expo), background 0.4s, border-color 0.4s;
     position: relative;
 }
 
 .why-join-card:hover {
-    transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.02);
-    border-color: var(--green);
+    transform: none;
+    background: none;
 }
 
 .why-join-card::after {
@@ -89,23 +95,19 @@
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.5s var(--expo);
+    display: none;
 }
 
 .why-join-card:hover::after {
     transform: scaleX(1);
 }
 
-.why-join-card__icon {
-    font-size: 48px;
-    line-height: 1;
-}
-
 .why-join-card__title {
-    font-size: 18px;
-    letter-spacing: 0.05em;
+    font-size: 17px;
+    letter-spacing: 0.02em;
     color: var(--white);
     margin: 0;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 .why-join-card__desc {
@@ -117,7 +119,7 @@
 
 /* ── OPEN POSITIONS SECTION ── */
 .open-positions {
-    padding: 140px 0;
+    padding: 0 0 var(--space-section);
     background: var(--bg);
 }
 
@@ -125,13 +127,13 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-bottom: 72px;
+    margin-bottom: 40px;
 }
 
 .open-positions__title {
     font-size: clamp(36px, 5vw, 64px);
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     color: var(--white);
     margin: 0;
 }
@@ -148,19 +150,18 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    border-top: 1px solid var(--border);
 }
 
 .position-card {
     background: var(--bg);
-    padding: 48px 0 48px 24px;
-    border-bottom: 1px solid var(--border);
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line-soft);
     transition: background 0.3s;
     position: relative;
 }
 
 .position-card:hover {
-    background: rgba(255, 255, 255, 0.02);
+    background: none;
 }
 
 .position-card::before {
@@ -174,6 +175,7 @@
     transform: scaleY(0);
     transform-origin: top;
     transition: transform 0.4s var(--expo);
+    display: none;
 }
 
 .position-card:hover::before {
@@ -199,12 +201,12 @@
     letter-spacing: -0.01em;
     color: var(--white);
     margin: 0;
-    font-weight: 700;
+    font-weight: 500;
     transition: color 0.3s;
 }
 
 .position-card:hover .position-card__title {
-    color: var(--green);
+    color: var(--white);
 }
 
 .position-card__desc {
@@ -229,6 +231,7 @@
 }
 
 .position-card__location {
+    font-family: 'Hack Bold', 'Courier New', monospace;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -240,6 +243,7 @@
 }
 
 .position-card__type {
+    font-family: 'Hack Bold', 'Courier New', monospace;
     display: inline-block;
     font-size: 12px;
     letter-spacing: 0.1em;
@@ -251,12 +255,14 @@
 }
 
 .position-card__dept {
+    font-family: 'Hack Bold', 'Courier New', monospace;
     font-size: 13px;
     color: var(--muted);
     letter-spacing: 0.05em;
 }
 
 .position-card__btn {
+    font-family: 'Hack Bold', 'Courier New', monospace;
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -276,6 +282,74 @@
     border-color: var(--green);
     color: var(--white);
     gap: 16px;
+}
+
+.position-card__toggle {
+    align-self: flex-start;
+    padding: 0 0 4px;
+    border-bottom: 1px solid var(--border);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.position-details {
+    display: grid;
+    gap: 36px;
+    margin-top: 40px;
+    padding-top: 0;
+}
+
+.position-details[hidden] {
+    display: none;
+}
+
+.position-details__facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.position-details dt {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.position-details dd {
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.position-details h4 {
+    margin-bottom: 14px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.position-details p,
+.position-details li {
+    max-width: 860px;
+    color: var(--grey);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.position-details a {
+    color: var(--white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.position-details ul {
+    list-style: disc;
+    padding-left: 20px;
 }
 
 /* ── RESPONSIVE ── */
@@ -303,6 +377,10 @@
 
     .position-card__right {
         align-items: flex-start;
+    }
+
+    .position-details__facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .position-card__meta {
@@ -337,5 +415,13 @@
 
     .position-card__title {
         font-size: 20px;
+    }
+
+    .position-card__location {
+        font-size: 12px;
+    }
+
+    .position-details__facts {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

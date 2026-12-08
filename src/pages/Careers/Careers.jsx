@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useId, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageTransition from '../../components/PageTransition/PageTransition'
 import Footer from '../../components/Footer/Footer'
+import { CAREERS_EMAIL, OPEN_POSITIONS } from '../../data/openPositions'
 import './Careers.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -45,32 +45,26 @@ const WHY_JOIN_POINTS = [
     {
         title: 'CREATIVE FREEDOM',
         description: 'Work on diverse, innovative projects that push the boundaries of design and architecture.',
-        icon: '🎨'
     },
     {
         title: 'GROWTH OPPORTUNITIES',
         description: 'Continuous learning, mentorship programs, and clear career progression paths.',
-        icon: '📈'
     },
     {
         title: 'COLLABORATIVE CULTURE',
         description: 'Join a team of passionate professionals who value collaboration and creativity.',
-        icon: '🤝'
     },
     {
         title: 'GLOBAL PROJECTS',
         description: 'Work on international projects across Europe, Asia, and the Middle East.',
-        icon: '🌍'
     },
     {
         title: 'WORK-LIFE BALANCE',
         description: 'Flexible working hours, remote options, and a supportive work environment.',
-        icon: '⚖️'
     },
     {
         title: 'COMPETITIVE BENEFITS',
         description: 'Attractive salary packages, health benefits, and performance bonuses.',
-        icon: '💼'
     }
 ]
 
@@ -107,7 +101,6 @@ function WhyJoinSection() {
                 <div className="why-join__grid">
                     {WHY_JOIN_POINTS.map((point, i) => (
                         <div key={i} className="why-join-card" ref={el => { cardsRef.current[i] = el }}>
-                            <div className="why-join-card__icon">{point.icon}</div>
                             <h3 className="why-join-card__title">{point.title}</h3>
                             <p className="why-join-card__desc">{point.description}</p>
                         </div>
@@ -121,50 +114,92 @@ function WhyJoinSection() {
 /* ══════════════════════════════════════
    SECTION 2: OPEN POSITIONS
 ══════════════════════════════════════ */
-const OPEN_POSITIONS = [
-    {
-        title: 'Senior Architect',
-        location: 'Warsaw, Poland',
-        type: 'Full-Time',
-        department: 'Architecture',
-        description: 'We are seeking an experienced architect to lead complex residential and commercial projects.',
-    },
-    {
-        title: 'Interior Designer',
-        location: 'Dubai, UAE',
-        type: 'Full-Time',
-        department: 'Interior Design',
-        description: 'Join our interior design team to create stunning spaces for luxury residential projects.',
-    },
-    {
-        title: 'Project Manager',
-        location: 'London, UK',
-        type: 'Full-Time',
-        department: 'Project Management',
-        description: 'Manage multiple high-profile projects from concept to completion.',
-    },
-    {
-        title: '3D Visualization Artist',
-        location: 'Remote',
-        type: 'Contract',
-        department: 'Visualization',
-        description: 'Create photorealistic renderings and animations for architectural projects.',
-    },
-    {
-        title: 'Junior Architect',
-        location: 'Barcelona, Spain',
-        type: 'Full-Time',
-        department: 'Architecture',
-        description: 'Start your career with hands-on experience in diverse architectural projects.',
-    },
-    {
-        title: 'Landscape Architect',
-        location: 'Stockholm, Sweden',
-        type: 'Full-Time',
-        department: 'Landscape',
-        description: 'Design innovative outdoor spaces that complement our architectural vision.',
-    }
-]
+function PositionCard({ position, ref }) {
+    const [open, setOpen] = useState(false)
+    const detailsId = useId()
+    const { details } = position
+
+    // The page height changes, so scroll-triggered reveals need new positions
+    useEffect(() => { ScrollTrigger.refresh() }, [open])
+
+    return (
+        <div className="position-card" ref={ref}>
+            <div className="position-card__main">
+                <div className="position-card__left">
+                    <h3 className="position-card__title">{position.title}</h3>
+                    <p className="position-card__desc">{position.description}</p>
+                    {details && (
+                        <button
+                            type="button"
+                            className="position-card__toggle"
+                            aria-expanded={open}
+                            aria-controls={detailsId}
+                            onClick={() => setOpen(value => !value)}
+                        >
+                            {open ? 'HIDE DETAILS −' : 'VIEW FULL DETAILS +'}
+                        </button>
+                    )}
+                </div>
+                <div className="position-card__right">
+                    <div className="position-card__meta">
+                        <span className="position-card__location">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M7 1.5c-2.2 0-4 1.8-4 4 0 3.3 4 7.5 4 7.5s4-4.2 4-7.5c0-2.2-1.8-4-4-4zm0 5.5c-.8 0-1.5-.7-1.5-1.5S6.2 4 7 4s1.5.7 1.5 1.5S7.8 7 7 7z" fill="currentColor" />
+                            </svg>
+                            {position.location}
+                        </span>
+                        <span className="position-card__type">{position.type}</span>
+                        <span className="position-card__dept">{position.department}</span>
+                    </div>
+                    <a
+                        href={`mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application for ${position.title}`)}`}
+                        className="position-card__btn"
+                    >
+                        APPLY NOW
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            {details && (
+                <div className="position-details" id={detailsId} hidden={!open}>
+                    <dl className="position-details__facts">
+                        {details.facts.map(([label, value]) => (
+                            <div key={label}>
+                                <dt>{label}</dt>
+                                <dd>{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    <div>
+                        <h4>About the Company</h4>
+                        <p>{details.about}</p>
+                    </div>
+                    {details.sections.map(({ heading, points }) => (
+                        <div key={heading}>
+                            <h4>{heading}</h4>
+                            <ul>
+                                {points.map(point => <li key={point}>{point}</li>)}
+                            </ul>
+                        </div>
+                    ))}
+                    {details.apply && (
+                        <div>
+                            <h4>How to Apply</h4>
+                            <p>
+                                {details.apply.text}{' '}
+                                <a href={`mailto:${details.apply.email}`}>{details.apply.email}</a>. Contact:{' '}
+                                <a href={`tel:+91${details.apply.phone}`}>{details.apply.phone}</a>
+                            </p>
+                        </div>
+                    )}
+                </div>
+            )}
+        </div>
+    )
+}
 
 function OpenPositionsSection() {
     const sectionRef = useRef(null)
@@ -201,32 +236,7 @@ function OpenPositionsSection() {
 
                 <div className="open-positions__list">
                     {OPEN_POSITIONS.map((position, i) => (
-                        <div key={i} className="position-card" ref={el => { positionsRef.current[i] = el }}>
-                            <div className="position-card__main">
-                                <div className="position-card__left">
-                                    <h3 className="position-card__title">{position.title}</h3>
-                                    <p className="position-card__desc">{position.description}</p>
-                                </div>
-                                <div className="position-card__right">
-                                    <div className="position-card__meta">
-                                        <span className="position-card__location">
-                                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                                <path d="M7 1.5c-2.2 0-4 1.8-4 4 0 3.3 4 7.5 4 7.5s4-4.2 4-7.5c0-2.2-1.8-4-4-4zm0 5.5c-.8 0-1.5-.7-1.5-1.5S6.2 4 7 4s1.5.7 1.5 1.5S7.8 7 7 7z" fill="currentColor" />
-                                            </svg>
-                                            {position.location}
-                                        </span>
-                                        <span className="position-card__type">{position.type}</span>
-                                        <span className="position-card__dept">{position.department}</span>
-                                    </div>
-                                    <Link to="/contact" className="position-card__btn">
-                                        APPLY NOW
-                                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
+                        <PositionCard key={position.title} position={position} ref={el => { positionsRef.current[i] = el }} />
                     ))}
                 </div>
             </div>

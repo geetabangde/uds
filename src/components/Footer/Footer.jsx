@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../../../Logo-01.png'
+import logo from '../../assets/logo-dark.png'
 import './Footer.css'
 
 const FOOTER_LINKS = [
@@ -57,7 +57,7 @@ export default function Footer() {
 
                     <div className="footer__contact">
                         <p className="footer__nav-title">Contact</p>
-                        <a href="mailto:careers@udsarch.com" className="footer__email">unscramble.ds@gmail.comudsarch.com</a>
+                        <a href="mailto:careers@udsarch.com" className="footer__email">careers@udsarch.com</a>
                         <address className="footer__address">
                             Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel,<br /> 
                             Mumbai, MH - 400013

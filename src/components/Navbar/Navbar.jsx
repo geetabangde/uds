@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
-import logoWhite from '../../../Logo-02.png'
+import logoWhite from '../../assets/logo-white.png'
+import logoDark from '../../assets/logo-dark.png'
 import ConnectDrawer from '../ConnectDrawer/ConnectDrawer'
 import './Navbar.css'
 
@@ -62,7 +63,8 @@ export default function Navbar({ visible = true }) {
             <header className={cls} aria-hidden={!visible}>
                 <div className="yn-nav__inner">
                     <Link to="/" className="yn-nav__logo" aria-label="UDS home">
-                        <img src={logoWhite} alt="UDS" className="yn-nav__logo-img" />
+                        <img src={logoWhite} alt="UDS" className="yn-nav__logo-img yn-nav__logo-img--white" />
+                        <img src={logoDark} alt="UDS" className="yn-nav__logo-img yn-nav__logo-img--dark" />
                     </Link>
 
                     <nav className="yn-nav__center" aria-label="Primary navigation">

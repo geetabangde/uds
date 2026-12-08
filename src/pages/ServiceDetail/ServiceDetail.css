@@ -33,8 +33,8 @@
 /* Reuse page-hero title */
 .sd-page-hero .page-hero__title {
     font-size: clamp(48px, 8vw, 110px);
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.0;
     color: var(--clr-white);
     margin: 16px 0 24px;
@@ -82,7 +82,7 @@
 
 .sd-scope__title {
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--clr-white);
     letter-spacing: -0.02em;
     margin-bottom: 32px;
@@ -171,7 +171,7 @@
 
 .sd-related__title {
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.02em;
 }
 
@@ -187,8 +187,8 @@
 
 .section-title {
     font-size: clamp(32px, 4vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     color: var(--clr-white);
 }

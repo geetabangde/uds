@@ -1,5 +1,5 @@
 import climateCover from '../assets/images/VIEWS/5541-11-AR-3D-S1 YOGA.jpg'
-import urbanCover from '../assets/images/sahil-elegant.jpg'
+import urbanCover from '../assets/images/kachna-hotel-exterior.jpg'
 import materialCover from '../assets/images/sr-square.jpg'
 import lightCover from '../assets/images/VIEWS/INTERIOR VIEW/FORMAL LIVING ROOM.JPG'
 import landscapeCover from '../assets/images/junomontena.jpg'

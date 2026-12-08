@@ -2,6 +2,7 @@
    UDS — Global Base
    Bright bg, dark text, green accent
 ============================================ */
+/* Old font, still used by the hero button */
 @font-face {
   font-family: 'Hack Bold';
   src: url('/Hack-Bold.ttf') format('truetype');
@@ -19,8 +20,18 @@
   --border-solid: #bfb7aa;
   --muted: #7b746b;
 
-  --font: 'Hack Bold', 'Arial Black', system-ui, sans-serif;
-  --font-mono: 'Hack Bold', 'Courier New', monospace;
+  /* The named fonts are licensed: they are used only where the visitor's
+     device already has them, otherwise the free look-alikes (Inter, Inter Tight). */
+  --font-helvetica: 'HelveticaNeueCyr', 'Helvetica Neue', 'Inter Variable', Arial, sans-serif;
+  --font-neue: 'NeueHaasDisplayPro', 'Neue Haas Display Pro', 'Helvetica Neue', 'Inter Tight Variable', Arial, sans-serif;
+
+  --font: var(--font-helvetica);
+  --font-heading: var(--font-neue);
+  --font-mono: var(--font);
+
+  --line-soft: rgba(23, 23, 23, 0.1);
+  --fill-soft: #ebe5d7;
+  --space-section: clamp(72px, 9vw, 128px);
 
   --expo: cubic-bezier(0.16, 1, 0.3, 1);
   --in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -103,15 +114,15 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font);
-  font-weight: 700;
-  line-height: 1.0;
-  letter-spacing: -0.03em;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   color: var(--white);
 }
 
 p {
-  line-height: 1.65;
+  line-height: 1.75;
   color: var(--grey);
 }
 

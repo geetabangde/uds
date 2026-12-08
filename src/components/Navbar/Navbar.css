@@ -44,13 +44,13 @@
     background: rgba(245, 241, 232, 0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border-bottom-color: var(--border);
+    border-bottom-color: transparent;
     color: rgb(0, 0, 0);
 }
 
 .yn-nav--open {
     background: var(--bg) !important;
-    border-bottom-color: var(--border) !important;
+    border-bottom-color: transparent !important;
     color: rgb(0, 0, 0) !important;
 }
 
@@ -78,23 +78,27 @@
     line-height: 1;
     z-index: 1001;
     position: relative;
-    margin-left: -14px;
-    margin-right: -10px;
+    margin-right: 8px;
     transition: opacity 0.3s ease;
 }
 
 .yn-nav__logo-img {
     display: block;
-    width: 78px;
+    width: 72px;
     height: auto;
     object-fit: contain;
-    transform: translateY(2px);
-    transition: filter 0.35s ease;
 }
 
-.yn-nav--solid .yn-nav__logo-img,
-.yn-nav--open .yn-nav__logo-img {
-    filter: brightness(0.09);
+/* White logo over the dark hero, dark logo once the bar is light */
+.yn-nav__logo-img--dark,
+.yn-nav--solid .yn-nav__logo-img--white,
+.yn-nav--open .yn-nav__logo-img--white {
+    display: none;
+}
+
+.yn-nav--solid .yn-nav__logo-img--dark,
+.yn-nav--open .yn-nav__logo-img--dark {
+    display: block;
 }
 
 .yn-nav__logo:hover {
@@ -109,9 +113,9 @@
 }
 
 .yn-nav__link {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: currentColor;
     position: relative;
@@ -159,9 +163,9 @@
 .yn-nav__cta {
     display: inline-flex;
     align-items: center;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: currentColor;
     white-space: nowrap;
@@ -394,12 +398,11 @@
     }
 
     .yn-nav__logo {
-        margin-left: -10px;
         margin-right: 0;
     }
 
     .yn-nav__logo-img {
-        width: 68px;
+        width: 56px;
     }
 
     .yn-nav__right {

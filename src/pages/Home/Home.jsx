@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageTransition from '../../components/PageTransition/PageTransition'
 import { gsap } from 'gsap'
@@ -11,7 +11,7 @@ import {
 } from '../../data/images'
 import heroVideo from '../../assets/archi-render0001.mp4'
 import bespokeLobbyImg from '../../assets/images/bespoke-lobby.jpg'
-import sahilElegantImg from '../../assets/images/sahil-elegant.jpg'
+import sahilElegantImg from '../../assets/images/VIEWS/5541-11-AR-Cam- DAY FRNT.jpg'
 import junomontenaImg from '../../assets/images/junomontena.jpg'
 import srSquareImg from '../../assets/images/sr-square.jpg'
 import blowhotGalleryImg from '../../assets/images/Blowhot Gallery shoot 7.JPG'
@@ -79,6 +79,42 @@ function CityMarquee({ items, reverse = false }) {
                 ))}
             </div>
         </div>
+    )
+}
+
+/* ══════════════════════════════════════
+   TYPED WORD — held, erased, then the next one is typed
+══════════════════════════════════════ */
+const TITLE_WORDS = ['BESPOKE', 'TIMELESS', 'PERSONAL', 'LASTING']
+
+function TypedWords({ words }) {
+    // starts with the first word already written
+    const [{ index, length, erasing }, setTyped] = useState({ index: 0, length: words[0].length, erasing: false })
+    const word = words[index]
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    useEffect(() => {
+        if (still) return
+        const complete = !erasing && length === word.length
+        const timer = setTimeout(() => {
+            setTyped((typed) => {
+                if (complete) return { ...typed, erasing: true }
+                if (typed.erasing && typed.length === 0) {
+                    return { index: (typed.index + 1) % words.length, length: 0, erasing: false }
+                }
+                return { ...typed, length: typed.length + (typed.erasing ? -1 : 1) }
+            })
+        }, complete ? 1500 : erasing ? 30 : 60)
+        return () => clearTimeout(timer)
+    }, [still, index, length, erasing, word, words])
+
+    if (still) return words[0]
+
+    return (
+        <>
+            {word.slice(0, length)}
+            <span className="typed-caret" />
+        </>
     )
 }
 
@@ -284,7 +320,7 @@ function Hero({ introReady = true }) {
                         {/* <span className="yode-hero__type">RESIDENTIAL</span> */}
                         {/* <span className="yode-hero__loc">Estepona, 2024</span> */}
                     </div>
-                    <Link to="/portfolio" className="yode-hero__cta">
+                    <Link to="/projects" className="yode-hero__cta">
                         VIEW ALL PROJECTS
                         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
                             <path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -308,7 +344,6 @@ function StickyReveal() {
     const stickyRef = useRef(null)
     const img1Ref = useRef(null)
     const img2Ref = useRef(null)
-    const titleRef = useRef(null)
     const countRefs = useRef([])
 
     useEffect(() => {
@@ -339,36 +374,9 @@ function StickyReveal() {
                             }
                         )
                     })
-
-                const words = titleRef.current?.querySelectorAll('.sr-word')
-                if (words?.length) {
-                    gsap.fromTo(words,
-                        { color: 'rgba(23, 23, 23, 0.65)' },
-                        {
-                            color: 'rgba(0, 0, 0, 1)',
-                            stagger: {
-                                each: 0.5,
-                                ease: 'power2.inOut'
-                            },
-                            scrollTrigger: {
-                                trigger: sectionRef.current,
-                                start: 'top top',
-                                end: 'bottom bottom',
-                                scrub: 2,
-                            },
-                        }
-                    )
-                }
             }, sectionRef)
 
             return () => ctx.revert()
-        })
-
-        mm.add('(max-width: 1024px)', () => {
-            const words = titleRef.current?.querySelectorAll('.sr-word')
-            if (words?.length) {
-                gsap.set(words, { color: '#000000' })
-            }
         })
 
         mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -394,10 +402,16 @@ function StickyReveal() {
     return (
         <section className="sticky-reveal" ref={sectionRef}>
             <div className="sticky-reveal__sticky" ref={stickyRef}>
-                <div className="sticky-reveal__title" ref={titleRef}>
-                    {['WE', 'DESIGN', 'BESPOKE', 'SPACES'].map((w, i) => (
-                        <span key={i} className="sr-word">{w}</span>
-                    ))}
+                <div className="sticky-reveal__title">
+                    <span className="sr-only">We design bespoke spaces</span>
+                    <span aria-hidden="true">
+                        <span className="sr-word">WE</span>
+                        <span className="sr-word">DESIGN</span>
+                        <span className="sr-word sr-word--typed">
+                            <TypedWords words={TITLE_WORDS} />
+                        </span>
+                        <span className="sr-word">SPACES</span>
+                    </span>
                 </div>
             </div>
 
@@ -406,9 +420,17 @@ function StickyReveal() {
                     <div className="sticky-reveal__img-frame">
                         <img ref={img1Ref} src={bespokeLobbyImg} alt="Unscrambled Design Studio Lobby" />
                     </div>
-                    <div className="sticky-reveal__img-info">
-                        <span className="sr-label">ARCHITECTURE &amp; INTERIOR</span>
-                        <span className="sr-name">UNSCRAMBLED DESIGN STUDIO</span>
+                    <div className="sticky-reveal__img-info sticky-reveal__img-info--cta">
+                        <div>
+                            <span className="sr-label">ARCHITECTURE &amp; INTERIOR</span>
+                            <span className="sr-name">UNSCRAMBLED DESIGN STUDIO</span>
+                        </div>
+                        <Link to="/about" className="sr-link" aria-label="Read more about Unscrambled Design Studio">
+                            READ MORE
+                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </Link>
                     </div>
                 </div>
 
@@ -478,8 +500,7 @@ function ProjectsGrid() {
             <div className="wrap">
                 <div className="projects-grid__head">
                     <div className="projects-grid__head-left">
-                        <span className="pg-eyebrow">Selected Work</span>
-                        <h2 className="pg-title">OUR PROJECTS</h2>
+                        <h2 className="pg-title">SELECTED WORKS</h2>
                     </div>
                     <Link to="/projects" className="pg-view-all">
                         VIEW ALL
@@ -1050,9 +1071,9 @@ export default function Home({ introReady = true }) {
             <Hero introReady={introReady} />
             <StickyReveal />
             <ProjectsGrid />
+            <HomeBlog />
             {/* <ServicesStrip /> */}
             <ServicesShowcase />
-            <HomeBlog />
             <WorldSection />
             {/* <LetsTalk /> */}
             <Footer />

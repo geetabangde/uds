@@ -20,16 +20,16 @@ export default function About() {
         <PageTransition noSlide>
             <main className="about-page">
                 <header className="about-page__hero">
-                    <div className="about-page__wrap">
-                        <span className="about-page__label">About UDS</span>
+                    <div className="wrap about-hero__content">
+                        <span className="small-label">About UDS</span>
                         <h1 className="about-hero__title">A multidisciplinary design studio</h1>
                         <p className="about-hero__subtitle">Architecture and interior design studio, established in 2018 and based in Mumbai &amp; Indore.</p>
                     </div>
                 </header>
 
-                <section className="about-page__glance" aria-labelledby="about-glance">
-                    <div className="about-page__wrap">
-                        <div className="about-page__split about-stats-new__layout">
+                <section className="about-stats-new" aria-labelledby="about-glance">
+                    <div className="wrap">
+                        <div className="about-stats-new__layout">
                             <h2 id="about-glance">Studio at a glance</h2>
                             <dl className="about-stats-list">
                                 {STUDIO_STATS.map(({ label, detail, value }) => (
@@ -46,13 +46,10 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="about-page__intro" aria-labelledby="about-studio">
-                    <div className="about-page__wrap">
-                        <div className="about-page__split about-page__split--intro about-content__grid">
-                            <div>
-                                <span className="about-page__label">About UDS</span>
-                                <h2 id="about-studio">A multidisciplinary design studio</h2>
-                            </div>
+                <section className="about-content-section" aria-labelledby="about-studio">
+                    <div className="wrap">
+                        <div className="about-content__grid">
+                            <h2 id="about-studio" className="about-content__title">The studio</h2>
                             <div className="about-page__copy">
                                 <p className="about-content__intro">Established in 2018, UDS Architects LLP (Unscrambled Design Studio) is a multidisciplinary architecture and interior design studio headquartered in Mumbai, with a second office in Indore. The studio works across residential, commercial, corporate, hospitality, healthcare and restoration projects, bringing together design expertise, technical knowledge and a structured approach to project delivery.</p>
                                 <p className="about-content__body">Every project begins with an understanding of the client’s requirements, the site’s context and the people who will use the space. This informs an approach that balances design, functionality, materiality and long-term performance.</p>
@@ -63,16 +60,18 @@ export default function About() {
                     </div>
                 </section>
 
-                <section className="about-page__leadership" aria-labelledby="about-leadership">
-                    <div className="about-page__wrap about-content__heading">
-                        <span className="about-page__label">Our Leadership</span>
-                        <h2 id="about-leadership">A collective approach</h2>
+                <section className="about-leadership" aria-labelledby="about-leadership">
+                    <div className="wrap">
+                        <div className="about-content__heading">
+                            <span className="small-label">Our Leadership</span>
+                            <h2 id="about-leadership">A collective approach</h2>
+                        </div>
                         <div className="about-page__copy">
                             <p className="about-content__intro">UDS is led by four partners: Krati Gorani, Samarth Agrawal, Aishwarya Neema and Kamal Mehta. Together, they bring a balance of contemporary perspectives, new ideas and established architectural expertise.</p>
                             <p className="about-content__body">Krati, Samarth and Aishwarya represent a younger generation of architects with an openness to experimentation, evolving design methods and changing client expectations. Their approach is complemented by Kamal Mehta’s decades of experience, particularly in navigating larger and more complex architectural projects.</p>
                             <p className="about-content__body">The partners remain closely involved in the studio’s work, contributing their individual strengths to design development, planning, client relationships and project delivery.</p>
                         </div>
-                        <ol className="about-page__partners">
+                        <ol className="leadership-grid">
                             {PARTNERS.map((name, index) => (
                                 <li className="leadership-card" key={name}>
                                     <span className="leadership-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -84,9 +83,9 @@ export default function About() {
                 </section>
 
                 <div className="about-page__practice">
-                    <div className="about-page__wrap">
+                    <div className="wrap">
                         <section className="about-content__chapter" aria-labelledby="about-philosophy">
-                            <span className="about-page__label">UDS Design Philosophy</span>
+                            <span className="small-label">UDS Design Philosophy</span>
                             <h2 id="about-philosophy">Designed for people and purpose</h2>
                             <div className="about-page__copy">
                                 <p>At UDS, design is guided by the belief that a space should respond to the people who use it and the purpose it serves. Every project begins with its own requirements, opportunities and constraints. The studio explores solutions that reflect the client’s aspirations while remaining sensitive to context, function and everyday use.</p>
@@ -97,7 +96,7 @@ export default function About() {
                         </section>
 
                         <section className="about-content__chapter" aria-labelledby="about-process">
-                            <span className="about-page__label">How we work</span>
+                            <span className="small-label">How we work</span>
                             <h2 id="about-process">From brief to completion</h2>
                             <div className="about-page__copy">
                                 <p>UDS follows a collaborative approach that brings together design, technical planning and project coordination. The process begins with understanding the client’s brief, expectations and site requirements. Research, planning and design development follow, with ideas evaluated for functionality, aesthetic direction and practical feasibility.</p>
@@ -107,7 +106,7 @@ export default function About() {
                         </section>
 
                         <section className="about-content__chapter" aria-labelledby="about-approach">
-                            <span className="about-page__label">The UDS approach</span>
+                            <span className="small-label">The UDS approach</span>
                             <h2 id="about-approach">New ideas, established expertise</h2>
                             <div className="about-page__copy">
                                 <p>UDS brings together the curiosity and fresh thinking of a younger design team with the experience required to manage projects of different scales and complexities. Its multidisciplinary structure allows architecture and interiors to be developed collaboratively, with a shared understanding of the project’s larger objectives and finer details.</p>

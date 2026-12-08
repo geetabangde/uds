@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { gsap } from 'gsap'
 import PageTransition from '../../components/PageTransition/PageTransition'
-import MarqueeText from '../../components/MarqueeText/MarqueeText'
 import Footer from '../../components/Footer/Footer'
 
 import { PORTFOLIO_PROJECTS } from '../../data/portfolioProjects'
@@ -52,7 +51,6 @@ export default function Products() {
                     <div className="yd-container">
                         <div className="yd-header__topline">
                             <span className="yd-tag">PORTFOLIO</span>
-                            <span className="yd-count-badge">[{filteredProjects.length} WORKS]</span>
                         </div>
                         <h1 className="yd-header__title">
                             PROJECTS
@@ -63,9 +61,8 @@ export default function Products() {
 
                         {/* Yodezeen-Style Category Filter Bar with Animated Pill */}
                         <div className="yd-filters" role="tablist">
-                            {CATEGORIES.map(cat => {
+                            {CATEGORIES.filter(cat => categoryCounts[cat] > 0).map(cat => {
                                 const isActive = activeFilter === cat
-                                const count = categoryCounts[cat] || 0
                                 return (
                                     <button
                                         key={cat}
@@ -82,7 +79,6 @@ export default function Products() {
                                             />
                                         )}
                                         <span className="yd-filter-btn__label">{cat}</span>
-                                        <span className="yd-filter-btn__count">({count})</span>
                                     </button>
                                 )
                             })}
@@ -143,6 +139,7 @@ export default function Products() {
                                                         {project.category}{project.year && ` · ${project.year}`}
                                                     </span>
                                                     <h3 className="yd-meta__title">{project.title}</h3>
+                                                    {project.area && <span className="yd-meta__area">{project.area}</span>}
                                                     <div className="yd-meta__bottom">
                                                         {project.location && <span className="yd-meta__loc">
                                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -177,30 +174,6 @@ export default function Products() {
                         )}
                     </div>
                 </section>
-
-                {/* Bottom Marquee & CTA */}
-                <div className="yd-bottom-section">
-                    <MarqueeText text="Architecture • Interior Design • Master Planning • Sustainable Living • Iconic Spaces •" speed={38} />
-                    
-                    <div className="yd-cta-wrap">
-                        <div className="yd-container">
-                            <div className="yd-cta-box">
-                                <span className="yd-tag">COLLABORATE WITH US</span>
-                                <h2 className="yd-cta-title">HAVE A VISION FOR YOUR NEXT SPACE?</h2>
-                                <p className="yd-cta-sub">
-                                    Our multidisciplinary architectural studio delivers turnkey projects with uncompromising craftsmanship.
-                                </p>
-                                <Link to="/contact" className="yd-cta-btn">
-                                    <span>START A CONVERSATION</span>
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="5" y1="12" x2="19" y2="12" />
-                                        <polyline points="12 5 19 12 12 19" />
-                                    </svg>
-                                </Link>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <Footer />
             </div>

@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageTransition from '../../components/PageTransition/PageTransition'
 import Footer from '../../components/Footer/Footer'
+import { ENQUIRY_EMAIL, sendMail } from '../../utils/sendMail'
 
 import './Contact.css'
 
@@ -53,6 +54,8 @@ function ContactFormSection() {
         message: ''
     })
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [sent, setSent] = useState(false)
+    const [sendError, setSendError] = useState('')
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -91,16 +94,26 @@ function ContactFormSection() {
         })
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         setIsSubmitting(true)
+        setSendError('')
 
-        // Simulate form submission
-        setTimeout(() => {
-            alert('Thank you! Your message has been sent successfully.')
+        try {
+            await sendMail(`Website enquiry: ${formData.subject}`, {
+                Name: formData.name,
+                email: formData.email,
+                Phone: formData.phone,
+                Message: formData.message,
+            })
+            setSent(true)
             setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+        } catch (error) {
+            console.warn(error)
+            setSendError(`Your message could not be sent. Please email us at ${ENQUIRY_EMAIL}.`)
+        } finally {
             setIsSubmitting(false)
-        }, 1500)
+        }
     }
 
     return (
@@ -114,82 +127,94 @@ function ContactFormSection() {
                             <p className="contact-form__subtitle">Fill in the details and we'll reach out to you soon.</p>
                         </div>
 
-                        <form className="contact-form" onSubmit={handleSubmit}>
-                            <div className="form-group form-anim">
-                                <label htmlFor="name">YOUR NAME *</label>
-                                <input
-                                    type="text"
-                                    id="name"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="John Doe"
-                                />
+                        {sent ? (
+                            <div className="contact-form__thanks" role="status">
+                                <h3>Thank you for reaching out.</h3>
+                                <p>We&apos;ve received your message and our team will connect with you shortly.</p>
+                                <button type="button" className="contact-form__submit" onClick={() => setSent(false)}>
+                                    SEND ANOTHER
+                                </button>
                             </div>
+                        ) : (
+                            <form className="contact-form" onSubmit={handleSubmit}>
+                                <div className="form-group form-anim">
+                                    <label htmlFor="name">YOUR NAME *</label>
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        name="name"
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        required
+                                        placeholder="John Doe"
+                                    />
+                                </div>
 
-                            <div className="form-group form-anim">
-                                <label htmlFor="email">EMAIL ADDRESS *</label>
-                                <input
-                                    type="email"
-                                    id="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="careers@udsarch.com"
-                                />
-                            </div>
+                                <div className="form-group form-anim">
+                                    <label htmlFor="email">EMAIL ADDRESS *</label>
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        name="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required
+                                        placeholder="careers@udsarch.com"
+                                    />
+                                </div>
 
-                            <div className="form-group form-anim">
-                                <label htmlFor="phone">PHONE NUMBER</label>
-                                <input
-                                    type="tel"
-                                    id="phone"
-                                    name="phone"
-                                    value={formData.phone}
-                                    onChange={handleChange}
-                                    placeholder="+1 (555) 000-0000"
-                                />
-                            </div>
+                                <div className="form-group form-anim">
+                                    <label htmlFor="phone">PHONE NUMBER</label>
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        name="phone"
+                                        value={formData.phone}
+                                        onChange={handleChange}
+                                        placeholder="+1 (555) 000-0000"
+                                    />
+                                </div>
 
-                            <div className="form-group form-anim">
-                                <label htmlFor="subject">SUBJECT *</label>
-                                <input
-                                    type="text"
-                                    id="subject"
-                                    name="subject"
-                                    value={formData.subject}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="Project Inquiry"
-                                />
-                            </div>
+                                <div className="form-group form-anim">
+                                    <label htmlFor="subject">SUBJECT *</label>
+                                    <input
+                                        type="text"
+                                        id="subject"
+                                        name="subject"
+                                        value={formData.subject}
+                                        onChange={handleChange}
+                                        required
+                                        placeholder="Project Inquiry"
+                                    />
+                                </div>
 
-                            <div className="form-group form-group--full form-anim">
-                                <label htmlFor="message">YOUR MESSAGE *</label>
-                                <textarea
-                                    id="message"
-                                    name="message"
-                                    value={formData.message}
-                                    onChange={handleChange}
-                                    required
-                                    rows="6"
-                                    placeholder="Tell us about your project..."
-                                ></textarea>
-                            </div>
+                                <div className="form-group form-group--full form-anim">
+                                    <label htmlFor="message">YOUR MESSAGE *</label>
+                                    <textarea
+                                        id="message"
+                                        name="message"
+                                        value={formData.message}
+                                        onChange={handleChange}
+                                        required
+                                        rows="6"
+                                        placeholder="Tell us about your project..."
+                                    ></textarea>
+                                </div>
 
-                            <button
-                                type="submit"
-                                className="contact-form__submit form-anim"
-                                disabled={isSubmitting}
-                            >
-                                {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}
-                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                    <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </button>
-                        </form>
+                                {sendError && <p className="contact-form__error" role="alert">{sendError}</p>}
+
+                                <button
+                                    type="submit"
+                                    className="contact-form__submit form-anim"
+                                    disabled={isSubmitting}
+                                >
+                                    {isSubmitting ? 'SENDING...' : 'SEND MESSAGE'}
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </button>
+                            </form>
+                        )}
                     </div>
 
                     {/* Map */}

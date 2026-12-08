@@ -13,7 +13,7 @@
 .services-hero__title {
     font-size: clamp(40px, 7vw, 80px);
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     color: var(--white);
     margin: 24px 0 28px;
 }
@@ -101,7 +101,7 @@
 
 .service-card__title {
     font-size: clamp(13px, 1.6vw, 18px);
-    font-weight: 700;
+    font-weight: 500;
     color: #ffffff;
     letter-spacing: 0.18em;
     line-height: 1.2;
@@ -168,8 +168,8 @@
 
 .process-header__title {
     font-size: clamp(32px, 5vw, 56px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     color: var(--white);
     margin-top: 16px;
@@ -230,7 +230,7 @@
 
 .process-step__title {
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--white);
     letter-spacing: -0.01em;
 }
@@ -258,8 +258,8 @@
 
 .cta__title {
     font-size: clamp(40px, 8vw, 90px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.1;
     color: var(--white);
 }
