@@ -1,5 +1,6 @@
 import PageTransition from '../../components/PageTransition/PageTransition'
 import Footer from '../../components/Footer/Footer'
+import aboutHeroImg from '../../assets/images/about-uds.jpg'
 import './About.css'
 
 const STUDIO_STATS = [
@@ -21,17 +22,27 @@ export default function About() {
             <main className="about-page">
                 <header className="about-page__hero">
                     <div className="wrap about-hero__content">
-                        <span className="small-label">About UDS</span>
-                        <h1 className="about-hero__title">A multidisciplinary design studio</h1>
-                        <p className="about-hero__subtitle">Architecture and interior design studio, established in 2018 and based in Mumbai &amp; Indore.</p>
-                        <a className="about-download" href="/UDS-Company-Profile.pdf" download="UDS-Company-Profile.pdf">
-                            <span>Download profile</span>
-                            <span className="about-download__icon" aria-hidden="true">
-                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                                    <path d="M6 1.5v8M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </span>
-                        </a>
+                        <div className="about-hero__text">
+                            <span className="small-label">About UDS</span>
+                            <h1 className="about-hero__title">A multidisciplinary design studio</h1>
+                            <p className="about-hero__subtitle">Architecture and interior design studio, established in 2018 and based in Mumbai &amp; Indore.</p>
+                            <a className="about-download" href="/UDS-Company-Profile.pdf" download="UDS-Company-Profile.pdf">
+                                <span>Download profile</span>
+                                <span className="about-download__icon" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                        <path d="M6 1.5v8M2.5 6.5L6 10l3.5-3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                        <figure className="about-hero__media">
+                            <img
+                                src={aboutHeroImg}
+                                width="800"
+                                height="1000"
+                                alt="UDS team reviewing architectural drawings and a tablet on a studio table"
+                            />
+                        </figure>
                     </div>
                 </header>
 
