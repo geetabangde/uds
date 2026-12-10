@@ -50,6 +50,46 @@
     font-weight: 400;
 }
 
+/* Rounded "Download profile" button */
+.about-download {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 6px 6px 22px;
+    border-radius: 999px;
+    background: #ebe5d7;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 0.25s ease;
+}
+
+.about-download:hover,
+.about-download:focus-visible {
+    background: #e0d9c8;
+}
+
+.about-download__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e0d9c8;
+    transition: transform 0.35s var(--expo), background 0.25s ease;
+}
+
+.about-download:hover .about-download__icon,
+.about-download:focus-visible .about-download__icon {
+    transform: translateY(2px);
+    background: #d5cdba;
+}
+
 /* Studio at a glance */
 .about-stats-new {
     background: none;

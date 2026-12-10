@@ -1,28 +1,51 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import logoWhite from '../../assets/logo-white.png'
 import logoDark from '../../assets/logo-dark.png'
 import ConnectDrawer from '../ConnectDrawer/ConnectDrawer'
 import './Navbar.css'
 
-const PAGES = [
-    { label: 'Home', path: '/' },
+// Header layout: About, Projects | logo (links home) | Careers, Let's talk
+const LEFT_LINKS = [
     { label: 'About', path: '/about' },
     { label: 'Projects', path: '/projects' },
+]
+const RIGHT_LINKS = [
     { label: 'Careers', path: '/careers' },
     // { label: 'Services', path: '/services' },
     // { label: 'Contact', path: '/contact' },
 ]
+// The full-screen menu (phones and tablets) keeps Home as its first entry
+const MENU_PAGES = [{ label: 'Home', path: '/' }, ...LEFT_LINKS, ...RIGHT_LINKS]
+
+// Scroll distance (px) before the header may hide, and the smallest move that counts
+const HIDE_AFTER = 80
+const MIN_MOVE = 6
+
+function HeaderLink({ label, path }) {
+    return (
+        <NavLink
+            to={path}
+            className={({ isActive }) => `yn-nav__link${isActive ? ' is-active' : ''}`}
+        >
+            {label}
+        </NavLink>
+    )
+}
 
 export default function Navbar({ visible = true }) {
     const [scrolled, setScrolled] = useState(false)
     const [open, setOpen] = useState(false)
     const [connectOpen, setConnectOpen] = useState(false)
+    const [away, setAway] = useState(false)
+    const lastY = useRef(0)
     const location = useLocation()
 
     useEffect(() => {
         setOpen(false)
         setConnectOpen(false)
+        setAway(false)
+        lastY.current = 0
     }, [location])
 
     // Transparent white header over full-bleed hero pages; solid frosted bar on scroll & light pages
@@ -42,45 +65,73 @@ export default function Navbar({ visible = true }) {
         }
     }, [hasHero])
 
+    // Header slides away while scrolling down and comes back as soon as the user scrolls up
+    useEffect(() => {
+        lastY.current = window.scrollY
+        const onScroll = () => {
+            const y = Math.max(0, window.scrollY)
+            if (y <= HIDE_AFTER) {
+                setAway(false)
+                lastY.current = y
+                return
+            }
+            const delta = y - lastY.current
+            if (Math.abs(delta) < MIN_MOVE) return
+            lastY.current = y
+            setAway(delta > 0)
+        }
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [])
+
     useEffect(() => {
         document.body.style.overflow = open ? 'hidden' : ''
         return () => { document.body.style.overflow = '' }
     }, [open])
 
     const shouldBeSolid = scrolled || !hasHero
+    const tucked = away && !open && !connectOpen
 
     const cls = [
         'yn-nav',
         shouldBeSolid ? 'yn-nav--solid' : '',
         open ? 'yn-nav--open' : '',
         !visible ? 'yn-nav--hidden' : '',
+        tucked ? 'yn-nav--away' : '',
     ]
         .filter(Boolean)
         .join(' ')
 
+    // Already on the home page: the logo takes you back to the top
+    const onLogoClick = () => {
+        if (location.pathname === '/') {
+            if (window.lenis) window.lenis.scrollTo(0)
+            else window.scrollTo({ top: 0, behavior: 'smooth' })
+        }
+    }
+
     return (
         <>
-            <header className={cls} aria-hidden={!visible}>
+            <header
+                className={cls}
+                aria-hidden={!visible}
+                onFocusCapture={() => setAway(false)}
+            >
                 <div className="yn-nav__inner">
-                    <Link to="/" className="yn-nav__logo" aria-label="UDS home">
+                    <nav className="yn-nav__side yn-nav__side--left" aria-label="Primary navigation">
+                        {LEFT_LINKS.map((link) => <HeaderLink key={link.path} {...link} />)}
+                    </nav>
+
+                    <Link to="/" className="yn-nav__logo" aria-label="UDS home" onClick={onLogoClick}>
                         <img src={logoWhite} alt="UDS" className="yn-nav__logo-img yn-nav__logo-img--white" />
                         <img src={logoDark} alt="UDS" className="yn-nav__logo-img yn-nav__logo-img--dark" />
                     </Link>
 
-                    <nav className="yn-nav__center" aria-label="Primary navigation">
-                        {PAGES.map(({ label, path }) => (
-                            <NavLink
-                                key={path}
-                                to={path}
-                                end={path === '/'}
-                                className={({ isActive }) => `yn-nav__link${isActive ? ' is-active' : ''}`}
-                            >
-                                {label}
-                            </NavLink>
-                        ))}
-                    </nav>
+                    <div className="yn-nav__side yn-nav__side--right">
+                        <nav className="yn-nav__links" aria-label="Secondary navigation">
+                            {RIGHT_LINKS.map((link) => <HeaderLink key={link.path} {...link} />)}
+                        </nav>
 
-                    <div className="yn-nav__right">
                         <button
                             type="button"
                             className={`yn-nav__cta${connectOpen ? ' is-active' : ''}`}
@@ -107,8 +158,9 @@ export default function Navbar({ visible = true }) {
                                     </svg>
                                 </span>
                                 <span className="yn-nav__cta-state yn-nav__cta-state--hover" aria-hidden="true">
+                                    <span className="yn-nav__cta-label">Say hi</span>
                                     <svg
-                                        className="yn-nav__cta-plus yn-nav__cta-plus--left"
+                                        className="yn-nav__cta-plus yn-nav__cta-plus--spin"
                                         width="16"
                                         height="16"
                                         viewBox="0 0 16 16"
@@ -117,7 +169,6 @@ export default function Navbar({ visible = true }) {
                                         <line x1="8" y1="1" x2="8" y2="15" stroke="currentColor" strokeWidth="1.2" />
                                         <line x1="1" y1="8" x2="15" y2="8" stroke="currentColor" strokeWidth="1.2" />
                                     </svg>
-                                    <span className="yn-nav__cta-label">Say hi</span>
                                 </span>
                             </span>
                         </button>
@@ -142,7 +193,7 @@ export default function Navbar({ visible = true }) {
                 aria-hidden={!open}
             >
                 <nav className="yn-menu__body" aria-label="Fullscreen navigation">
-                    {PAGES.map(({ label, path }, i) => (
+                    {MENU_PAGES.map(({ label, path }, i) => (
                         <NavLink
                             key={path}
                             to={path}

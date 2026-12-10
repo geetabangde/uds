@@ -274,6 +274,7 @@
     color: var(--white);
     background: transparent;
     border: 1px solid var(--border);
+    border-radius: 999px;
     transition: all 0.4s var(--expo);
 }
 
@@ -286,8 +287,9 @@
 
 .position-card__toggle {
     align-self: flex-start;
-    padding: 0 0 4px;
-    border-bottom: 1px solid var(--border);
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
     color: var(--white);
     font-size: 12px;
     font-weight: 700;

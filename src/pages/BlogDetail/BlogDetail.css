@@ -113,6 +113,13 @@
     cursor: pointer;
 }
 
+/* "Copy article link" is a rounded button; "View all articles" stays an underlined link */
+.bd-copy {
+    padding: 9px 20px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+}
+
 .bd-copy-status {
     margin-top: 8px;
     font-size: 11px;

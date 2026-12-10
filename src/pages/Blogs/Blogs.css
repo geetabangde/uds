@@ -43,8 +43,9 @@
     background: rgba(23, 23, 23, 0.14);
 }
 
+/* Text lines up with the page edge on the right and the image on the left */
 .blog-featured__content {
-    padding: 48px;
+    padding: 0 0 0 clamp(32px, 4vw, 64px);
 }
 
 .blog-featured__title {
@@ -72,7 +73,7 @@
 .blogs-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 48px 20px;
 }
 
 .blog-card {
@@ -107,8 +108,9 @@
     transform: scale(1.04);
 }
 
+/* No side padding: category, title and date start exactly where the picture starts */
 .blog-card__content {
-    padding: 28px;
+    padding: 24px 0 8px;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -199,7 +201,7 @@
     }
 
     .blog-featured__content {
-        padding: 32px;
+        padding: 24px 0 0;
     }
 
     .blogs-grid {

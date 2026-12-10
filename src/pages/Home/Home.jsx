@@ -29,8 +29,8 @@ const FEATURED = [
     { img: bespokeLobbyImg, title: 'THE LEGEND', subtitle: 'LOBBY', type: 'INTERIOR', num: '01', pos: 'center center' },
     { img: sahilElegantImg, title: 'SAHIL ELEGANT', subtitle: 'TOWER', type: 'ARCHITECTURE', num: '02', pos: 'center center' },
     { img: junomontenaImg, title: 'JUNOMONTENA', subtitle: 'COURTYARD', type: 'LANDSCAPE', num: '03', pos: 'center center' },
-    { img: srSquareImg, title: 'SR SQUARE', subtitle: 'FACADE', type: 'COMMERCIAL', num: '04', pos: 'center center' },
-    { img: blowhotGalleryImg, title: 'BLOWHOT', subtitle: 'GALLERY', type: 'COMMERCIAL', num: '05', pos: 'center 48%' },
+    { img: blowhotGalleryImg, title: 'BLOWHOT', subtitle: 'GALLERY', type: 'COMMERCIAL', num: '04', pos: 'center 48%' },
+    { img: srSquareImg, title: 'SR SQUARE', subtitle: 'FACADE', type: 'COMMERCIAL', num: '05', pos: 'center center' },
     { img: kachnaHotelImg, title: 'KACHNA HOTEL', subtitle: 'ENTRANCE', type: 'HOSPITALITY', num: '06', pos: 'center 42%' },
     { img: gauravGardenImg, title: 'GAURAV GARDEN', subtitle: 'BANQUET', type: 'HOSPITALITY', num: '07', pos: 'center center' },
 ]
@@ -459,7 +459,7 @@ function StickyReveal() {
                     <div className="sticky-reveal__img-info sticky-reveal__img-info--bar">
                         <span className="sr-label">HOSPITALITY</span>
                         <span className="sr-name">KACHNA HOTEL</span>
-                        <Link to="/projects" className="sr-link">
+                        <Link to="/projects/kachna-hotel" className="sr-link" aria-label="Read more about Kachna Hotel">
                             READ MORE
                             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                                 <path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
@@ -1035,7 +1035,7 @@ function HomeBlog() {
         <section className="home-blog" aria-labelledby="home-blog-title">
             <div className="wrap">
                 <div className="home-blog__head">
-                    <h2 id="home-blog-title" className="home-blog__title">BLOG</h2>
+                    <h2 id="home-blog-title" className="home-blog__title">BLOGS</h2>
                     <Link className="home-blog__all" to="/blogs">
                         View all articles <span aria-hidden="true">↗</span>
                     </Link>

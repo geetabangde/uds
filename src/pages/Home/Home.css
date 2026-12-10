@@ -195,7 +195,7 @@
 
 .yode-hero__title {
     font-family: var(--font-heading);
-    font-size: clamp(40px, 8vw, 120px);
+    font-size: clamp(30px, 5.4vw, 84px);
     font-weight: 500;
     line-height: 0.9;
     letter-spacing: -0.02em;
@@ -258,8 +258,9 @@
     text-transform: uppercase;
     color: #111111;
     border: 1px solid rgba(17, 17, 17, 0.55);
+    border-radius: 999px;
     background: rgba(245, 241, 232, 0.72);
-    padding: 12px 24px;
+    padding: 12px 26px;
     transition: background 0.3s, color 0.3s, border-color 0.3s, gap 0.3s;
     position: absolute;
     left: 50%;
@@ -538,7 +539,7 @@
     color: var(--white);
     align-items: baseline;
     font-family: var(--font-heading);
-    font-size: clamp(34px, 3.8vw, 60px);
+    font-size: clamp(26px, 2.6vw, 40px);
     font-weight: 500;
     line-height: 0.9;
     display: flex;
@@ -1341,7 +1342,7 @@
 @media (max-width: 768px) {
     .yode-hero__title {
         font-family: var(--font-heading);
-        font-size: clamp(22px, 6.8vw, 56px);
+        font-size: clamp(18px, 5.2vw, 40px);
     }
 
     .yode-hero__foot {

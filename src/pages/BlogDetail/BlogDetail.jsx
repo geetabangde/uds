@@ -17,7 +17,7 @@ export default function BlogDetail() {
             <PageTransition>
                 <main className="bd-missing wrap">
                     <h1>Article not found</h1>
-                    <Link className="bd-link" to="/blogs">Back to Blog <span aria-hidden="true">↗</span></Link>
+                    <Link className="bd-link" to="/blogs">Back to Blogs <span aria-hidden="true">↗</span></Link>
                 </main>
                 <Footer />
             </PageTransition>
@@ -47,7 +47,7 @@ export default function BlogDetail() {
                         <nav aria-label="Breadcrumb" className="bd-breadcrumb">
                             <Link to="/">Home</Link>
                             <span aria-hidden="true">/</span>
-                            <Link to="/blogs">Blog</Link>
+                            <Link to="/blogs">Blogs</Link>
                             <span aria-hidden="true">/</span>
                             <span aria-current="page">{post.category}</span>
                         </nav>
@@ -95,7 +95,7 @@ export default function BlogDetail() {
                 <section className="bd-related" aria-labelledby="bd-related-title">
                     <div className="wrap">
                         <div className="bd-related__head">
-                            <h2 id="bd-related-title">More from the blog</h2>
+                            <h2 id="bd-related-title">More from the blogs</h2>
                             <Link className="bd-link" to="/blogs">View all articles <span aria-hidden="true">↗</span></Link>
                         </div>
                         <div className="bd-related__grid">
