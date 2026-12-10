@@ -9,7 +9,7 @@ import {
     BLOG_IMGS,
     PORTFOLIO_IMGS,
 } from '../../data/images'
-import heroVideo from '../../assets/archi-render0001.mp4'
+import heroVideo from '../../assets/uds-coonoor.mp4'
 import bespokeLobbyImg from '../../assets/images/bespoke-lobby.jpg'
 import sahilElegantImg from '../../assets/images/VIEWS/5541-11-AR-Cam- DAY FRNT.jpg'
 import junomontenaImg from '../../assets/images/junomontena.jpg'
