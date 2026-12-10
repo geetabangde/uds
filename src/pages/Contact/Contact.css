@@ -282,6 +282,10 @@
     transition: color 0.4s var(--expo);
 }
 
+.contact-info-row__center a {
+    color: inherit;
+}
+
 .contact-info-row:hover .contact-info-row__center p {
     color: var(--white);
 }

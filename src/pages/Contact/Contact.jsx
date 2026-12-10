@@ -146,7 +146,7 @@ function ContactFormSection() {
                                         value={formData.name}
                                         onChange={handleChange}
                                         required
-                                        placeholder="John Doe"
+                                        placeholder="Rahul Sharma"
                                     />
                                 </div>
 
@@ -171,7 +171,7 @@ function ContactFormSection() {
                                         name="phone"
                                         value={formData.phone}
                                         onChange={handleChange}
-                                        placeholder="+1 (555) 000-0000"
+                                        placeholder="+91 00000 00000"
                                     />
                                 </div>
 
@@ -266,7 +266,7 @@ function ContactInfoSection() {
     const contactInfo = [
         {
             title: 'EMAIL US',
-            details: ['careers@udsarch.com'],
+            details: [{ text: 'careers@udsarch.com', href: 'mailto:careers@udsarch.com' }],
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -275,7 +275,7 @@ function ContactInfoSection() {
         },
         {
             title: 'CALL US',
-            details: ['+1 (555) 123-4567', '+1 (555) 987-6543'],
+            details: [{ text: '+91 89626 18553', href: 'tel:+918962618553' }],
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -284,7 +284,10 @@ function ContactInfoSection() {
         },
         {
             title: 'VISIT US',
-            details: ['123 Design Avenue', 'New York, NY 10001, USA'],
+            details: [
+                'Mumbai: Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel, Mumbai, MH - 400013',
+                'Indore: South Tukoganj, Indore',
+            ],
             icon: (
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -307,7 +310,9 @@ function ContactInfoSection() {
                             </div>
                             <div className="contact-info-row__center">
                                 {info.details.map((detail, j) => (
-                                    <p key={j}>{detail}</p>
+                                    <p key={j}>
+                                        {detail.href ? <a href={detail.href}>{detail.text}</a> : detail}
+                                    </p>
                                 ))}
                             </div>
                         </div>
