@@ -237,8 +237,9 @@
     gap: 8px;
     font-size: 14px;
     color: var(--grey);
-    padding: 8px 16px;
+    padding: 8px 18px;
     border: 1px solid var(--border);
+    border-radius: 999px;
     background: rgba(255, 255, 255, 0.02);
 }
 
@@ -249,8 +250,9 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--green);
-    padding: 6px 14px;
+    padding: 6px 16px;
     border: 1px solid var(--green);
+    border-radius: 999px;
     background: rgba(128, 128, 128, 0.1);
 }
 
