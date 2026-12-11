@@ -1,0 +1,102 @@
+/* Sound on / off button, fixed at the bottom left on every page.
+   It sits under the header and the full-screen menu (z-index 900 and up). */
+.bgm {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 14px;
+    border-radius: 999px;
+    background: rgba(23, 23, 23, 0.74);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bgm:hover,
+.bgm:focus-visible {
+    background: rgba(23, 23, 23, 0.9);
+    transform: translateY(-2px);
+}
+
+/* Four little bars: flat when the sound is off, dancing when it is on */
+.bgm__bars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 14px;
+}
+
+.bgm__bars i {
+    display: block;
+    width: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: height 0.3s ease;
+}
+
+.bgm--on .bgm__bars i {
+    animation: bgm-bar 1.1s ease-in-out infinite;
+}
+
+.bgm--on .bgm__bars i:nth-child(1) { animation-delay: 0s; }
+.bgm--on .bgm__bars i:nth-child(2) { animation-delay: -0.35s; }
+.bgm--on .bgm__bars i:nth-child(3) { animation-delay: -0.7s; }
+.bgm--on .bgm__bars i:nth-child(4) { animation-delay: -0.15s; }
+
+@keyframes bgm-bar {
+    0%, 100% { height: 3px; }
+    50% { height: 14px; }
+}
+
+/* The browser has not allowed sound yet: a soft pulse invites the first click */
+.bgm--hint {
+    animation: bgm-pulse 2.6s ease-out infinite;
+}
+
+@keyframes bgm-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(23, 23, 23, 0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(23, 23, 23, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(23, 23, 23, 0); }
+}
+
+@media (max-width: 640px) {
+    /* Raised a little so it does not sit on the "View all projects" button of the Home hero */
+    .bgm {
+        left: 14px;
+        bottom: 84px;
+        padding: 12px;
+    }
+
+    /* Phones: just the bars in a round button */
+    .bgm__label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgm--on .bgm__bars i {
+        animation: none;
+        height: 9px;
+    }
+
+    .bgm--hint {
+        animation: none;
+    }
+}
