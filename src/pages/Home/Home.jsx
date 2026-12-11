@@ -11,6 +11,7 @@ import {
 } from '../../data/images'
 import heroVideo from '../../assets/uds-coonoor.mp4'
 import bespokeLobbyImg from '../../assets/images/bespoke-lobby.jpg'
+import studioImg from '../../assets/images/about-uds.jpg'
 import sahilElegantImg from '../../assets/images/VIEWS/5541-11-AR-Cam- DAY FRNT.jpg'
 import junomontenaImg from '../../assets/images/junomontena.jpg'
 import srSquareImg from '../../assets/images/sr-square.jpg'
@@ -418,7 +419,12 @@ function StickyReveal() {
             <div className="sticky-reveal__images">
                 <div className="sticky-reveal__img-block sticky-reveal__img-block--1">
                     <div className="sticky-reveal__img-frame">
-                        <img ref={img1Ref} src={bespokeLobbyImg} alt="Unscrambled Design Studio Lobby" />
+                        <img
+                            ref={img1Ref}
+                            src={studioImg}
+                            alt="UDS team reviewing architectural drawings and a tablet"
+                            style={{ objectPosition: 'center 48%' }}
+                        />
                     </div>
                     <div className="sticky-reveal__img-info sticky-reveal__img-info--cta">
                         <div>
@@ -985,43 +991,43 @@ function ServicesShowcase() {
         <section className="svc-showcase" ref={sectionRef}>
             <div className="wrap">
                 <div className="svc-showcase__head">
-                    <span className="small-label">What We Offer</span>
                     <h2 className="svc-showcase__title">OUR SERVICES</h2>
+                    <span className="small-label">What We Offer</span>
                 </div>
+            </div>
 
-                <div className="svc-grid">
-                    {SHOWCASE.map((svc, i) => (
-                        <article
-                            key={svc.slug}
-                            className="svc-card"
-                            ref={(el) => { cardRefs.current[i] = el }}
-                        >
-                            <Link to={`/services/${svc.slug}`} className="svc-card__media">
-                                <img src={svc.img} alt={svc.name} loading="lazy" />
-                            </Link>
+            <div className="svc-grid">
+                {SHOWCASE.map((svc, i) => (
+                    <article
+                        key={svc.slug}
+                        className="svc-card"
+                        ref={(el) => { cardRefs.current[i] = el }}
+                    >
+                        <Link to={`/services/${svc.slug}`} className="svc-card__media">
+                            <img src={svc.img} alt={svc.name} loading="lazy" />
+                        </Link>
 
-                            <Link to={`/services/${svc.slug}`} className="svc-card__top">
-                                <span className="svc-card__num">{svc.num}</span>
-                                <h3 className="svc-card__title">{svc.name}</h3>
-                            </Link>
+                        <Link to={`/services/${svc.slug}`} className="svc-card__top">
+                            <span className="svc-card__num">{svc.num}</span>
+                            <h3 className="svc-card__title">{svc.name}</h3>
+                        </Link>
 
-                            <div className="svc-card__list">
-                                {svc.items.map((item) => (
-                                    <Link
-                                        key={item}
-                                        to={`/services/${svc.slug}`}
-                                        className="svc-card__item"
-                                    >
-                                        <span>{item}</span>
-                                        <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-                                            <path d="M1 5h12M9 1.5L13 5l-4 3.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                                        </svg>
-                                    </Link>
-                                ))}
-                            </div>
-                        </article>
-                    ))}
-                </div>
+                        <div className="svc-card__list">
+                            {svc.items.map((item) => (
+                                <Link
+                                    key={item}
+                                    to={`/services/${svc.slug}`}
+                                    className="svc-card__item"
+                                >
+                                    <span>{item}</span>
+                                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden="true">
+                                        <path d="M1 5h12M9 1.5L13 5l-4 3.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </Link>
+                            ))}
+                        </div>
+                    </article>
+                ))}
             </div>
         </section>
     )
@@ -1040,26 +1046,26 @@ function HomeBlog() {
                         View all articles <span aria-hidden="true">↗</span>
                     </Link>
                 </div>
+            </div>
 
-                <div className="home-blog__grid">
-                    {BLOG_POSTS.slice(0, 3).map(post => (
-                        <article key={post.slug} className="home-blog__card">
-                            <Link className="home-blog__article" to={`/blogs/${post.slug}`} aria-labelledby={`home-blog-${post.slug}`}>
-                                <div className="home-blog__media">
-                                    <img src={BLOG_IMGS[post.slug]} alt="" loading="lazy" />
+            <div className="home-blog__grid">
+                {BLOG_POSTS.slice(0, 3).map(post => (
+                    <article key={post.slug} className="home-blog__card">
+                        <Link className="home-blog__article" to={`/blogs/${post.slug}`} aria-labelledby={`home-blog-${post.slug}`}>
+                            <div className="home-blog__media">
+                                <img src={BLOG_IMGS[post.slug]} alt="" loading="lazy" />
+                            </div>
+                            <div className="home-blog__content">
+                                <div className="home-blog__meta">
+                                    <span>{post.category}</span>
+                                    <span>{post.readTime}</span>
                                 </div>
-                                <div className="home-blog__content">
-                                    <div className="home-blog__meta">
-                                        <span>{post.category}</span>
-                                        <span>{post.readTime}</span>
-                                    </div>
-                                    <h3 id={`home-blog-${post.slug}`}>{post.title}</h3>
-                                    <span className="home-blog__arrow" aria-hidden="true">↗</span>
-                                </div>
-                            </Link>
-                        </article>
-                    ))}
-                </div>
+                                <h3 id={`home-blog-${post.slug}`}>{post.title}</h3>
+                                <span className="home-blog__arrow" aria-hidden="true">↗</span>
+                            </div>
+                        </Link>
+                    </article>
+                ))}
             </div>
         </section>
     )

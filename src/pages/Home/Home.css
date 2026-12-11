@@ -194,11 +194,11 @@
 }
 
 .yode-hero__title {
-    font-family: var(--font-heading);
-    font-size: clamp(30px, 5.4vw, 84px);
+    font-family: 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: clamp(32px, 6.4vw, 96px);
     font-weight: 500;
     line-height: 0.9;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.04em;
     color: #fff;
     text-transform: uppercase;
     text-align: center;
@@ -414,6 +414,7 @@
     aspect-ratio: 4 / 3;
     overflow: hidden;
     position: relative;
+    border-radius: var(--img-radius);
 }
 
 .sticky-reveal__img-frame img {
@@ -650,6 +651,7 @@
     flex-direction: column;
     overflow: hidden;
     text-decoration: none;
+    border-radius: var(--img-radius);
 }
 
 .pg-card--wide {
@@ -1341,8 +1343,7 @@
 
 @media (max-width: 768px) {
     .yode-hero__title {
-        font-family: var(--font-heading);
-        font-size: clamp(18px, 5.2vw, 40px);
+        font-size: clamp(20px, 5.4vw, 46px);
     }
 
     .yode-hero__foot {
@@ -1733,7 +1734,7 @@
 }
 
 .home-blog__title {
-    font-size: clamp(28px, 3.8vw, 52px);
+    font-size: clamp(26px, 3.5vw, 48px);
     letter-spacing: -0.02em;
     line-height: 1;
 }
@@ -1744,10 +1745,12 @@
     font-size: 12px;
 }
 
+/* Same side edges as the Selected Works cards (.projects-grid__cards) */
 .home-blog__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(16px, 2vw, 24px);
+    padding: 0 32px;
 }
 
 .home-blog__card {
@@ -1764,6 +1767,7 @@
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--border-solid);
+    border-radius: var(--img-radius);
 }
 
 .home-blog__media img {
@@ -2096,18 +2100,20 @@
 }
 
 .svc-showcase__title {
-    font-size: clamp(28px, 3.8vw, 52px);
+    font-size: clamp(26px, 3.5vw, 48px);
     font-weight: 500;
     letter-spacing: -0.02em;
     color: var(--white);
     line-height: 1;
 }
 
+/* Same side edges as the Selected Works cards (.projects-grid__cards) */
 .svc-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     align-items: stretch;
+    padding: 0 32px;
 }
 
 .svc-card {
@@ -2122,6 +2128,7 @@
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: #171717;
+    border-radius: var(--img-radius);
 }
 
 .svc-card__media img {
