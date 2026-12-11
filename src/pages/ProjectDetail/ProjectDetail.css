@@ -148,6 +148,7 @@
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
+    border-radius: var(--img-radius);
 }
 
 .pd-split__frame img {

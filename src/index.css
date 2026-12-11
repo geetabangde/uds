@@ -29,6 +29,10 @@
   --font-heading: var(--font-neue);
   --font-mono: var(--font);
 
+  /* Corner shape of every project / section picture.
+     0px = square (90 degree) corners. For rounded pictures use e.g. 16px. */
+  --img-radius: 0px;
+
   --line-soft: rgba(23, 23, 23, 0.1);
   --fill-soft: #ebe5d7;
   --space-section: clamp(72px, 9vw, 128px);
