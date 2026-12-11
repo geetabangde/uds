@@ -73,13 +73,13 @@
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     height: 100px;
     padding: 0 48px;
 }
 
-/* Logo (centre) */
+/* Logo (left) */
 .yn-nav__logo {
     display: inline-flex;
     align-items: center;
@@ -114,21 +114,16 @@
     opacity: 0.72;
 }
 
-/* Links on both sides of the centred logo */
 .yn-nav__side {
     display: flex;
     align-items: center;
 }
 
-.yn-nav__side--left {
-    justify-content: flex-start;
-    gap: clamp(32px, 5vw, 96px);
-}
-
+/* Page links: spread evenly between the logo and "Let's talk" (desktop) */
 .yn-nav__links {
     display: flex;
     align-items: center;
-    gap: clamp(32px, 5vw, 96px);
+    justify-content: space-evenly;
 }
 
 .yn-nav__link {
@@ -171,7 +166,7 @@
 /* Right */
 .yn-nav__side--right {
     justify-content: flex-end;
-    gap: clamp(32px, 5vw, 96px);
+    gap: 20px;
     z-index: 1001;
     position: relative;
 }
@@ -261,6 +256,32 @@
 .yn-nav__cta:focus-visible .yn-nav__cta-plus--spin,
 .yn-nav__cta.is-active .yn-nav__cta-plus--spin {
     transform: rotate(0deg);
+}
+
+/* Desktop: logo on the left, "Let's talk" on the right, and About, Projects,
+   Careers spread across the space between them with space-evenly. That gives
+   one identical gap between logo, About, Projects, Careers and "Let's talk".
+   "Let's talk" is plain text plus its round plus button (no pill behind the
+   text), so there is no padding to the left of the text that would make its
+   gap look different. */
+@media (min-width: 1025px) {
+    .yn-nav__cta,
+    .yn-nav__cta:hover,
+    .yn-nav__cta:focus-visible,
+    .yn-nav__cta.is-active {
+        padding: 0;
+        background: none;
+    }
+
+    .yn-nav__cta-plus {
+        transition: transform 0.42s var(--expo), background 0.3s ease;
+    }
+
+    .yn-nav__cta:hover .yn-nav__cta-plus,
+    .yn-nav__cta:focus-visible .yn-nav__cta-plus,
+    .yn-nav__cta.is-active .yn-nav__cta-plus {
+        background: color-mix(in srgb, currentColor 26%, transparent);
+    }
 }
 
 /* Burger */
@@ -411,7 +432,6 @@
         grid-template-columns: auto 1fr;
     }
 
-    .yn-nav__side--left,
     .yn-nav__links {
         display: none;
     }

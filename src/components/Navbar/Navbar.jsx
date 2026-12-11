@@ -5,18 +5,17 @@ import logoDark from '../../assets/logo-dark.png'
 import ConnectDrawer from '../ConnectDrawer/ConnectDrawer'
 import './Navbar.css'
 
-// Header layout: About, Projects | logo (links home) | Careers, Let's talk
-const LEFT_LINKS = [
+// Header layout: logo (links home) on the left | About, Projects, Careers, Let's talk on the right
+const HEADER_LINKS = [
+    { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
     { label: 'Projects', path: '/projects' },
-]
-const RIGHT_LINKS = [
     { label: 'Careers', path: '/careers' },
     // { label: 'Services', path: '/services' },
     // { label: 'Contact', path: '/contact' },
 ]
-// The full-screen menu (phones and tablets) keeps Home as its first entry
-const MENU_PAGES = [{ label: 'Home', path: '/' }, ...LEFT_LINKS, ...RIGHT_LINKS]
+// The full-screen menu (phones and tablets) lists the same pages
+const MENU_PAGES = HEADER_LINKS
 
 // Scroll distance (px) before the header may hide, and the smallest move that counts
 const HIDE_AFTER = 80
@@ -26,6 +25,7 @@ function HeaderLink({ label, path }) {
     return (
         <NavLink
             to={path}
+            end={path === '/'}
             className={({ isActive }) => `yn-nav__link${isActive ? ' is-active' : ''}`}
         >
             {label}
@@ -118,20 +118,16 @@ export default function Navbar({ visible = true }) {
                 onFocusCapture={() => setAway(false)}
             >
                 <div className="yn-nav__inner">
-                    <nav className="yn-nav__side yn-nav__side--left" aria-label="Primary navigation">
-                        {LEFT_LINKS.map((link) => <HeaderLink key={link.path} {...link} />)}
-                    </nav>
-
                     <Link to="/" className="yn-nav__logo" aria-label="UDS home" onClick={onLogoClick}>
                         <img src={logoWhite} alt="UDS" className="yn-nav__logo-img yn-nav__logo-img--white" />
                         <img src={logoDark} alt="UDS" className="yn-nav__logo-img yn-nav__logo-img--dark" />
                     </Link>
 
-                    <div className="yn-nav__side yn-nav__side--right">
-                        <nav className="yn-nav__links" aria-label="Secondary navigation">
-                            {RIGHT_LINKS.map((link) => <HeaderLink key={link.path} {...link} />)}
-                        </nav>
+                    <nav className="yn-nav__links" aria-label="Primary navigation">
+                        {HEADER_LINKS.map((link) => <HeaderLink key={link.path} {...link} />)}
+                    </nav>
 
+                    <div className="yn-nav__side yn-nav__side--right">
                         <button
                             type="button"
                             className={`yn-nav__cta${connectOpen ? ' is-active' : ''}`}
