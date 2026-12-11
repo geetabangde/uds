@@ -41,7 +41,7 @@
     max-width: 520px;
     aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: var(--img-radius);
     background: #e6e2da;
 }
 
@@ -195,6 +195,29 @@
     font-size: clamp(30px, 3.2vw, 44px);
 }
 
+/* Title, then the studio picture underneath it in the left column.
+   The picture is 406 px wide, so it is not stretched beyond that. */
+.about-content__side {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 3vw, 40px);
+    min-width: 0;
+}
+
+.about-content__media {
+    margin: 0;
+    width: min(100%, 406px);
+    overflow: hidden;
+    border-radius: var(--img-radius);
+    background: #e6e2da;
+}
+
+.about-content__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .about-content__chapter h2,
 .about-content__heading h2 {
     letter-spacing: -0.02em;
@@ -244,6 +267,38 @@
 .about-leadership {
 }
 
+/* Heading and text on the left, the picture on the right (the studio section above is the mirror image).
+   The picture is 394 px wide, so it is not stretched beyond that. */
+.about-leadership__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 394px);
+    align-items: start;
+    gap: clamp(40px, 8vw, 120px);
+}
+
+.about-leadership__text {
+    min-width: 0;
+}
+
+/* The heading may wrap here, because the text column is narrower than the full page */
+.about-leadership__text .about-content__heading h2 {
+    white-space: normal;
+}
+
+.about-leadership__media {
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--img-radius);
+    background: #e6e2da;
+}
+
+.about-leadership__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .leadership-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-top: 44px;
@@ -283,6 +338,39 @@
     gap: clamp(44px, 5vw, 80px);
 }
 
+/* Design philosophy: the picture on the left, the text on the right
+   (the leadership section above has it the other way round).
+   The picture is 400 px wide, so it is not stretched beyond that. */
+.about-content__chapter--media {
+    display: grid;
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(40px, 8vw, 120px);
+}
+
+/* Same section with the picture on the right: the text first, the picture second */
+.about-content__chapter--media-right {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 401px);
+}
+
+.about-chapter__text {
+    min-width: 0;
+}
+
+.about-chapter__media {
+    margin: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--img-radius);
+    background: #e6e2da;
+}
+
+.about-chapter__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 @media (max-width: 900px) {
 
     .about-hero__content {
@@ -304,6 +392,17 @@
     .about-content__grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
+    }
+
+    .about-leadership__intro,
+    .about-content__chapter--media {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    /* On phones and tablets the text comes first, the picture follows it */
+    .about-chapter__media {
+        order: 2;
     }
 
     .leadership-grid {

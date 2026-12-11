@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageTransition from '../../components/PageTransition/PageTransition'
 import Footer from '../../components/Footer/Footer'
 import { CAREERS_EMAIL, OPEN_POSITIONS } from '../../data/openPositions'
+import careersHeroImg from '../../assets/images/careers-hero.jpg'
 import './Careers.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -16,7 +17,7 @@ function CareersHero() {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            gsap.fromTo(heroRef.current?.querySelectorAll('.careers-hero__content > *') ?? [],
+            gsap.fromTo(heroRef.current?.querySelectorAll('.careers-hero__text > *, .careers-hero__media') ?? [],
                 { opacity: 0, y: 40 },
                 { opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out', delay: 0.2 }
             )
@@ -28,11 +29,21 @@ function CareersHero() {
     return (
         <section className="careers-hero" ref={heroRef}>
             <div className="wrap careers-hero__content">
-                <span className="small-label">JOIN OUR TEAM</span>
-                <h1 className="careers-hero__title">BUILD YOUR CAREER WITH US</h1>
-                <p className="careers-hero__subtitle">
-                    We're always looking for talented individuals who share our passion for exceptional design and architecture.
-                </p>
+                <div className="careers-hero__text">
+                    <span className="small-label">JOIN OUR TEAM</span>
+                    <h1 className="careers-hero__title">BUILD YOUR CAREER WITH US</h1>
+                    <p className="careers-hero__subtitle">
+                        We're always looking for talented individuals who share our passion for exceptional design and architecture.
+                    </p>
+                </div>
+                <figure className="careers-hero__media">
+                    <img
+                        src={careersHeroImg}
+                        width="398"
+                        height="690"
+                        alt="Laptop, brick samples, building plans, calculator and notebook on a construction site table"
+                    />
+                </figure>
             </div>
         </section>
     )
