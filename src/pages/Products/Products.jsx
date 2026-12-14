@@ -8,7 +8,7 @@ import Footer from '../../components/Footer/Footer'
 import { PORTFOLIO_PROJECTS } from '../../data/portfolioProjects'
 import './Products.css'
 
-const CATEGORIES = ['ALL', 'RESIDENTIAL', 'CORPORATE', 'HOSPITALITY', 'HOMES', 'MIXED USE']
+const CATEGORIES = ['ALL', 'RESIDENTIAL', 'HOMES', 'HOSPITALITY', 'COMMERCIAL', 'INFRASTRUCTURE']
 
 // How many grid rows each tile shape covers (see .yd-masonry-grid in Products.css).
 // 2 rows = landscape 3:2, 3 = square, 4 = portrait 3:4, 5 = tall portrait 3:5.

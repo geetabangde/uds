@@ -19,6 +19,11 @@
     object-fit: cover;
 }
 
+/* Tall photos are shown whole, centred, instead of being cut to the wide banner */
+.pd-cover--portrait img {
+    object-fit: contain;
+}
+
 .pd-wrap {
     padding-inline: clamp(20px, 3.35vw, 64px);
 }

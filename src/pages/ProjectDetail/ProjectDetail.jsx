@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -64,6 +64,8 @@ function PinnedGallery({ project }) {
 export default function ProjectDetail() {
     const { slug } = useParams()
     const project = getProjectDetail(slug)
+    // A tall (portrait) first photo is shown whole instead of being cropped to the wide banner
+    const [portraitCover, setPortraitCover] = useState(false)
 
     if (!project) {
         return (
@@ -82,8 +84,12 @@ export default function ProjectDetail() {
     return (
         <PageTransition noSlide>
             <main className="pd-page">
-                <div className="pd-cover">
-                    <img src={project.images[0]} alt={project.name} />
+                <div className={`pd-cover${portraitCover ? ' pd-cover--portrait' : ''}`}>
+                    <img
+                        src={project.images[0]}
+                        alt={project.name}
+                        onLoad={(e) => setPortraitCover(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
+                    />
                 </div>
 
                 <div className="pd-wrap">
