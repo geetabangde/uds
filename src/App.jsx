@@ -6,7 +6,9 @@ import Lenis from 'lenis'
 import Navbar from './components/Navbar/Navbar'
 import CustomCursor from './components/CustomCursor/CustomCursor'
 import ScrollProgress from './components/ScrollProgress/ScrollProgress'
-import BackgroundMusic from './components/BackgroundMusic/BackgroundMusic'
+// Background music is switched off for now. To bring it back, uncomment this line
+// and <BackgroundMusic /> in AppInner below.
+// import BackgroundMusic from './components/BackgroundMusic/BackgroundMusic'
 import PageTransition from './components/PageTransition/PageTransition'
 
 import Home from './pages/Home/Home'
@@ -163,7 +165,7 @@ function AppInner() {
       <CustomCursor />
       {!introLocked && <ScrollProgress />}
       <Navbar visible={!introLocked} />
-      <BackgroundMusic />
+      {/* <BackgroundMusic /> */}
       <AnimatedRoutes homeIntroDone={homeIntroDone} />
     </>
   )
