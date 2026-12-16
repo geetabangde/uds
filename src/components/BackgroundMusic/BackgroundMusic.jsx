@@ -205,7 +205,9 @@ export default function BackgroundMusic() {
                 if (playingRef.current && trackForScene(scene.current) !== d.index) startSong(trackForScene(scene.current))
             }, SETTLE_MS)
         }
-        const onScroll = () => { if (!frame) frame = requestAnimationFrame(check) }
+        // Look at the sections at most about 8 times a second: reading their positions on every
+        // scroll frame is wasted work, and the page (and the hero video) should stay smooth
+        const onScroll = () => { if (!frame) frame = setTimeout(check, 120) }
 
         window.addEventListener('scroll', onScroll, { passive: true })
         window.addEventListener('resize', onScroll)
@@ -215,7 +217,7 @@ export default function BackgroundMusic() {
             window.removeEventListener('resize', onScroll)
             clearTimeout(first)
             clearTimeout(settle)
-            cancelAnimationFrame(frame)
+            clearTimeout(frame)
         }
     }, [pathname, startSong])
 

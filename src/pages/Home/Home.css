@@ -89,15 +89,29 @@
     will-change: transform;
 }
 
-.yode-hero__video {
+/* The box that holds both copies of the hero video. It is taller than the hero (120%) so the
+   scroll parallax never shows an edge, and the zoom animation is applied to this box. */
+.yode-hero__loop {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 120%;
     top: -10%;
+    will-change: transform;
+}
+
+.yode-hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     object-position: center;
-    will-change: transform;
+}
+
+/* The second copy waits, invisible, until the soft loop needs it */
+.yode-hero__video--next {
+    opacity: 0;
 }
 
 .yode-hero__animated-bg {
