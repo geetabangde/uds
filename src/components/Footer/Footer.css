@@ -99,13 +99,37 @@
 }
 
 @media (max-width: 768px) {
+    .footer {
+        padding: 36px 0 28px;
+        border-top: 1px solid var(--line-soft);
+    }
+
     .footer__top {
-        grid-template-columns: 1fr;
-        gap: 22px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+
+    .footer__brand,
+    .footer__contact {
+        grid-column: 1 / -1;
+    }
+
+    .footer__nav-link,
+    .footer__email,
+    .footer__phone {
+        display: inline-block;
+        padding: 3px 0;
+    }
+
+    .footer__divider {
+        margin: 24px 0 0;
+        height: 1px;
+        background: var(--line-soft);
     }
 
     .footer__bottom {
         flex-direction: column;
-        gap: 8px;
+        gap: 6px;
+        padding-top: 18px;
     }
 }

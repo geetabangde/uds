@@ -468,44 +468,83 @@
 }
 
 @media (max-width: 600px) {
-    .cd-profile {
+    .cd-panel {
+        padding: 20px 20px max(36px, env(safe-area-inset-bottom));
+    }
+
+    .cd-top {
+        margin-bottom: 24px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .cd-profile,
+    .cd-close {
         gap: 8px;
-        padding-left: 14px;
+        padding: 4px 4px 4px 14px;
         font-size: 10px;
         letter-spacing: 0.04em;
     }
 
-    .cd-panel {
-        padding: 20px 20px 36px;
-    }
-
-    .cd-top {
-        margin-bottom: 28px;
+    .cd-grid {
+        gap: 28px;
     }
 
     .cd__big {
         font-family: var(--font-heading);
-        font-size: clamp(48px, 13vw, 72px);
+        font-size: clamp(44px, 13vw, 72px);
     }
 
     .cd__lead {
         font-family: var(--font-heading);
         font-size: clamp(18px, 5vw, 22px);
-        margin-bottom: 32px;
+        margin-bottom: 24px;
+    }
+
+    .cd-form {
+        gap: 26px;
+    }
+
+    .cd__field input,
+    .cd__field .cd-code-trigger {
+        font-size: 16px;
+    }
+
+    .cd__field label {
+        font-size: 13px;
+    }
+
+    .cd-field__error {
+        font-size: 9px;
+        white-space: nowrap;
     }
 
     .cd-row {
         grid-template-columns: 96px 1fr;
-        gap: 14px;
+        gap: 12px;
+    }
+
+    .cd-code-menu {
+        max-height: min(232px, 40vh);
     }
 
     .cd-code-option {
         padding: 12px 16px;
-        font-size: 12.5px;
+        font-size: 13px;
     }
 
     .cd-code-option__dial {
         min-width: 64px;
+    }
+
+    .cd-actions {
+        justify-content: space-between;
+    }
+
+    .cd-submit {
+        min-height: 44px;
+        padding: 12px 26px;
+        margin-left: auto;
     }
 }
 

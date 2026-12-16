@@ -210,8 +210,31 @@
 }
 
 @media (max-width: 768px) {
+    .blogs-hero {
+        padding-block: 104px 28px;
+    }
+
+    .blogs-page .section {
+        padding-block: 28px 56px;
+    }
+
+    .blog-featured {
+        margin-bottom: 40px;
+    }
+
+    .blog-featured__img-wrap {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .blog-card__img-wrap {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
     .blogs-grid {
         grid-template-columns: 1fr;
+        gap: 36px;
     }
 }
 .blogs-page {

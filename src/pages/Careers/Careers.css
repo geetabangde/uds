@@ -5,7 +5,7 @@
 /* ── CAREERS HERO ── */
 .careers-hero {
     margin-top: 85px;
-    padding: 40px 0 72px;
+    padding: 40px 0 16px;   /* small, so the next section follows closely */
     background: var(--bg);
 }
 
@@ -71,7 +71,7 @@
 
 /* ── WHY JOIN SECTION ── */
 .why-join {
-    padding: var(--space-section) 0;
+    padding: clamp(40px, 4.5vw, 64px) 0 var(--space-section);   /* less space above than below */
     background: var(--bg);
 }
 
@@ -386,7 +386,8 @@
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
     .careers-hero {
-        padding: 140px 0 100px;
+        margin-top: 0;
+        padding: 132px 0 64px;
     }
 
     .careers-hero__content {
@@ -400,20 +401,21 @@
     }
 
     .why-join {
-        padding: 100px 0;
+        padding: 64px 0;
     }
 
     .why-join__grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 40px 32px;
     }
 
     .open-positions {
-        padding: 100px 0;
+        padding: 0 0 64px;
     }
 
     .position-card__main {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 28px;
     }
 
     .position-card__right {
@@ -431,38 +433,76 @@
 
 @media (max-width: 768px) {
     .careers-hero {
-        padding: 120px 0 80px;
+        margin-top: 0;
+        padding: 104px 0 40px;
+    }
+
+    .careers-hero__media {
+        max-width: none;
+        aspect-ratio: 4 / 3;
+    }
+
+    .careers-hero__subtitle {
+        font-size: 16px;
     }
 
     .why-join {
-        padding: 80px 0;
+        padding: 48px 0;
+    }
+
+    .why-join__head {
+        margin-bottom: 32px;
     }
 
     .why-join__grid {
         grid-template-columns: 1fr;
+        gap: 28px;
     }
 
     .why-join-card {
-        padding: 36px 28px;
+        padding: 0;
     }
 
     .open-positions {
-        padding: 80px 0;
+        padding: 0 0 56px;
+    }
+
+    .open-positions__head {
+        margin-bottom: 28px;
     }
 
     .position-card {
-        padding: 36px 0 36px 24px;
+        padding: 28px 0;
     }
 
     .position-card__title {
         font-size: 20px;
     }
 
+    .position-card__meta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        align-items: center;
+    }
+
     .position-card__location {
         font-size: 12px;
     }
 
+    .position-card__btn,
+    .position-card__toggle {
+        min-height: 44px;
+    }
+
     .position-details__facts {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .position-card__btn {
+        width: 100%;
+        justify-content: center;
     }
 }

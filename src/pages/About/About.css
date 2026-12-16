@@ -375,7 +375,7 @@
 
     .about-hero__content {
         grid-template-columns: minmax(0, 1fr);
-        gap: 36px;
+        gap: 32px;
     }
 
     .about-hero__media {
@@ -394,10 +394,35 @@
         gap: 28px;
     }
 
+    .about-stats-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 36px 24px;
+    }
+
+    .about-content__heading h2 {
+        white-space: normal;
+    }
+
     .about-leadership__intro,
-    .about-content__chapter--media {
+    .about-content__chapter--media,
+    .about-content__chapter--media-right {
         grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
+        gap: 28px;
+    }
+
+    .about-content__media,
+    .about-leadership__media,
+    .about-chapter__media {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: 4 / 3;
+    }
+
+    .about-content__media img,
+    .about-leadership__media img,
+    .about-chapter__media img {
+        height: 100%;
+        object-fit: cover;
     }
 
     /* On phones and tablets the text comes first, the picture follows it */
@@ -407,15 +432,27 @@
 
     .leadership-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        margin-top: 32px;
     }
 }
 
 @media (max-width: 768px) {
+    .about-page__hero {
+        padding-block: 104px 28px;
+    }
+
+    .about-hero__subtitle {
+        font-size: 16px;
+    }
 
     .about-content-section,
-    .about-leadership,
+    .about-leadership {
+        padding-block: 56px;
+    }
+
     .about-page__practice {
-        padding-block: 80px;
+        padding: 0 0 56px;
     }
 }
 
@@ -424,8 +461,8 @@
         white-space: normal;
     }
 
-    .about-content__heading h2 {
-        white-space: normal;
+    .about-stats-list {
+        gap: 28px 16px;
     }
 
     .about-content__intro {
@@ -435,15 +472,5 @@
     .about-content__body,
     .about-content__chapter p {
         font-size: 15px;
-    }
-
-    .about-stats-list__row {
-    }
-}
-
-@media (max-width: 900px) {
-    .about-stats-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 40px 24px;
     }
 }

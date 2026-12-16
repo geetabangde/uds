@@ -5,6 +5,14 @@
     }
 }
 
+/* Never show custom cursor dot/ring on touch devices */
+@media (hover: none), (pointer: coarse) {
+    .c-dot,
+    .c-ring {
+        display: none !important;
+    }
+}
+
 /* ── Dot ── */
 .c-dot {
     position: fixed;

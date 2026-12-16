@@ -84,9 +84,19 @@ export default function Navbar({ visible = true }) {
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
+    const wasOpenRef = useRef(false)
     useEffect(() => {
+        if (!open && !wasOpenRef.current) return
+        wasOpenRef.current = open
         document.body.style.overflow = open ? 'hidden' : ''
-        return () => { document.body.style.overflow = '' }
+        if (window.lenis) {
+            if (open) window.lenis.stop()
+            else window.lenis.start()
+        }
+        return () => {
+            document.body.style.overflow = ''
+            if (open && window.lenis) window.lenis.start()
+        }
     }, [open])
 
     const shouldBeSolid = scrolled || !hasHero

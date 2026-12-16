@@ -158,9 +158,11 @@
     box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.22);
 }
 
-/* While one card is hovered, the others step back a little */
-.yd-masonry-grid:has(.yd-masonry__card:hover) .yd-masonry__card:not(:hover) {
-    opacity: 0.55;
+/* While one card is hovered on pointer devices, the others step back a little */
+@media (hover: hover) {
+    .yd-masonry-grid:has(.yd-masonry__card:hover) .yd-masonry__card:not(:hover) {
+        opacity: 0.55;
+    }
 }
 
 /* .yd-masonry__reveal watches for the card scrolling into view (never clipped);
@@ -373,16 +375,44 @@ body:has(.yd-masonry__card:hover) .c-dot {
     .yd-container-fluid {
         padding: 0 20px;
     }
+
+    .yd-filterbar {
+        margin-top: 84px;
+    }
+
+    .yd-filterbar__inner {
+        padding-block: 14px;
+    }
+
+    .yd-masonry-section {
+        padding: 24px 0 56px;
+    }
 }
 
-/* Phones -> 1 column; they have no hover, so everything shows */
+/* Touch devices & tablets have no hover, so metadata always shows */
+@media (max-width: 1023px), (hover: none) {
+    .yd-meta__cat {
+        max-height: 40px;
+        margin-bottom: 8px;
+        opacity: 1;
+    }
+
+    .yd-meta__bottom {
+        max-height: 56px;
+        padding-top: 8px;
+        opacity: 1;
+    }
+}
+
+/* Phones -> 1 column */
 @media (max-width: 639px) {
     .yd-filters {
-        gap: 4px 20px;
+        gap: 4px 16px;
     }
 
     .yd-filter-btn {
         font-size: 12px;
+        padding: 10px 0;
         white-space: nowrap;
     }
 
@@ -396,17 +426,5 @@ body:has(.yd-masonry__card:hover) .c-dot {
 
     .yd-meta__title {
         font-size: 15px;
-    }
-
-    .yd-meta__cat {
-        max-height: 28px;
-        margin-bottom: 8px;
-        opacity: 1;
-    }
-
-    .yd-meta__bottom {
-        max-height: 56px;
-        padding-top: 8px;
-        opacity: 1;
     }
 }
