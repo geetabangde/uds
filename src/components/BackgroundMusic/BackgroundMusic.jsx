@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { SCENE_ORDER, SECTIONS, DEFAULT_SCENE, FALLBACK_SCENE } from './scenes'
+import { SCENE_ORDER, SECTIONS, DEFAULT_SCENE, FALLBACK_SCENE, CHANGING_PAGES, OTHER_PAGES_SCENE } from './scenes'
 import './BackgroundMusic.css'
 
 /*
@@ -8,9 +8,9 @@ import './BackgroundMusic.css'
 
   MUSIC BY SECTION
   - The songs are the MP3 / M4A / OGG / WAV files in src/assets/audio/tracks/, in file-name
-    order. Each one is the music of one "mood" (see scenes.js: 01 = intro, 02 = work,
-    03 = energy, 04 = calm). Every section of every page has a mood, so scrolling from
-    one section to the next cross-fades the music to the next song.
+    order. There are two songs now. The Home page uses both: scrolling from one section to the
+    next cross-fades the music from one song to the other. Every other page plays only the first
+    song of the Home page (see scenes.js).
   - A song that is left remembers its place, and carries on from there when it comes back.
     A song that reaches its end starts again with a cross-fade.
   - Add or swap songs by changing the files in that folder. No code change is needed.
@@ -56,6 +56,8 @@ const trackForScene = (scene) => (TRACKS.length ? Math.max(0, SCENE_ORDER.indexO
 
 // The mood of the part of the page that is under the middle of the screen
 function sceneAtMiddle(pathname) {
+    // Pages that do not change songs while scrolling play one song from top to bottom
+    if (!CHANGING_PAGES.includes(pathname)) return OTHER_PAGES_SCENE
     for (const [selector, scene, line = 0.5] of SECTIONS) {
         const y = window.innerHeight * line
         for (const el of document.querySelectorAll(selector)) {
