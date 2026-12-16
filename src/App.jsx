@@ -6,9 +6,7 @@ import Lenis from 'lenis'
 import Navbar from './components/Navbar/Navbar'
 import CustomCursor from './components/CustomCursor/CustomCursor'
 import ScrollProgress from './components/ScrollProgress/ScrollProgress'
-// Background music is switched off for now. To bring it back, uncomment this line
-// and <BackgroundMusic /> in AppInner below.
-// import BackgroundMusic from './components/BackgroundMusic/BackgroundMusic'
+import BackgroundMusic from './components/BackgroundMusic/BackgroundMusic'
 import PageTransition from './components/PageTransition/PageTransition'
 
 import Home from './pages/Home/Home'
@@ -147,12 +145,23 @@ function AppInner() {
     document.documentElement.style.overflow = 'hidden'
     document.body.style.overflow = 'hidden'
 
-    const timer = setTimeout(() => {
-      setHomeIntroDone(true)
-    }, 7000)
+    // The intro (video playing, header and heading still hidden) ends on whichever comes first:
+    //  1. the timer, after 7 seconds, or
+    //  2. the visitor doing something: scrolling, a click or tap, or a key press.
+    const finishIntro = () => setHomeIntroDone(true)
+    const timer = setTimeout(finishIntro, 7000)
+
+    // Ignore the first moment, so a touch or a scroll that was already under way does not skip it
+    const startedAt = Date.now()
+    const onInteract = () => {
+      if (Date.now() - startedAt > 600) finishIntro()
+    }
+    const triggers = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    triggers.forEach((name) => window.addEventListener(name, onInteract, { passive: true }))
 
     return () => {
       clearTimeout(timer)
+      triggers.forEach((name) => window.removeEventListener(name, onInteract))
       document.documentElement.style.overflow = ''
       document.body.style.overflow = ''
     }
@@ -165,7 +174,7 @@ function AppInner() {
       <CustomCursor />
       {!introLocked && <ScrollProgress />}
       <Navbar visible={!introLocked} />
-      {/* <BackgroundMusic /> */}
+      <BackgroundMusic />
       <AnimatedRoutes homeIntroDone={homeIntroDone} />
     </>
   )

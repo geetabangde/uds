@@ -29,6 +29,16 @@
     transform: translateY(-2px);
 }
 
+/* The text changes (Sound on / Now playing ...) with a soft fade */
+.bgm__label {
+    animation: bgm-swap 0.5s ease;
+}
+
+@keyframes bgm-swap {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: none; }
+}
+
 /* Four little bars: flat when the sound is off, dancing when it is on */
 .bgm__bars {
     display: inline-flex;
