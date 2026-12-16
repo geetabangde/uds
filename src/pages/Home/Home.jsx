@@ -10,6 +10,14 @@ import {
     PORTFOLIO_IMGS,
 } from '../../data/images'
 import heroVideo from '../../assets/uds-coonoor.mp4'
+import heroVideoPhone from '../../assets/uds-coonoor-720.mp4'
+import heroPoster from '../../assets/uds-coonoor-poster.jpg'
+
+// The hero video is 1080p on computers and a lighter 720p copy on phones and small tablets.
+// Both are plain, fast-start MP4s (H.264, standard colours, a steady 30 fps) so every browser,
+// Safari included, plays them smoothly. The slow-motion look is part of the video itself, so
+// the code must not change the playback speed.
+const HERO_SOURCE = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches ? heroVideoPhone : heroVideo
 import bespokeLobbyImg from '../../assets/images/bespoke-lobby.jpg'
 import studioImg from '../../assets/images/about-uds.jpg'
 import sahilElegantImg from '../../assets/images/VIEWS/5541-11-AR-Cam- DAY FRNT.jpg'
@@ -136,15 +144,10 @@ function Hero({ introReady = true }) {
         const video = imgRef.current
         if (!video) return
 
-        const applySlowPlayback = () => {
+        // Autoplay is only allowed for a muted video, so make sure it is muted, then start it
+        const attemptPlay = () => {
             video.muted = true
             video.defaultMuted = true
-            video.defaultPlaybackRate = 0.7
-            video.playbackRate = 0.7
-        }
-
-        const attemptPlay = () => {
-            applySlowPlayback()
             const playPromise = video.play()
             if (playPromise && typeof playPromise.catch === 'function') {
                 playPromise.catch(() => {})
@@ -152,14 +155,10 @@ function Hero({ introReady = true }) {
         }
 
         attemptPlay()
-        video.addEventListener('loadedmetadata', applySlowPlayback)
         video.addEventListener('canplay', attemptPlay)
-        video.addEventListener('play', applySlowPlayback)
 
         return () => {
-            video.removeEventListener('loadedmetadata', applySlowPlayback)
             video.removeEventListener('canplay', attemptPlay)
-            video.removeEventListener('play', applySlowPlayback)
         }
     }, [])
 
@@ -281,10 +280,11 @@ function Hero({ introReady = true }) {
             <div className="yode-hero__img-wrap">
                 <div className="yode-hero__parallax" ref={parallaxRef}>
                     <video
-                        key={heroVideo}
+                        key={HERO_SOURCE}
                         ref={imgRef}
                         className="yode-hero__video"
-                        src={heroVideo}
+                        src={HERO_SOURCE}
+                        poster={heroPoster}
                         autoPlay
                         muted
                         loop
