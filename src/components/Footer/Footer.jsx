@@ -12,9 +12,6 @@ const FOOTER_LINKS = [
 
 const SOCIAL = [
     { label: 'Instagram', url: '#' },
-    { label: 'LinkedIn', url: '#' },
-    { label: 'Behance', url: '#' },
-    { label: 'Twitter', url: '#' },
 ]
 
 export default function Footer() {
