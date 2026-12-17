@@ -118,7 +118,12 @@
     .footer__email,
     .footer__phone {
         display: inline-block;
-        padding: 3px 0;
+        padding: 8px 0;           /* about 36px tall: easy to tap */
+    }
+
+    .footer__nav ul,
+    .footer__social ul {
+        gap: 0;
     }
 
     .footer__divider {

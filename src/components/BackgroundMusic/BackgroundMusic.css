@@ -89,6 +89,18 @@
         padding: 12px;
     }
 
+    /* The round button fades away when the visitor is just reading (the script sets
+       data-idle) and comes back on a touch or a scroll. While the browser still waits
+       for the first tap (the pulse), it stays visible. */
+    .bgm {
+        transition: background 0.3s ease, transform 0.3s ease, opacity 0.45s ease;
+    }
+
+    .bgm[data-idle]:not(.bgm--hint) {
+        opacity: 0;
+        pointer-events: none;
+    }
+
     /* Phones: just the bars in a round button */
     .bgm__label {
         position: absolute;

@@ -19,7 +19,13 @@ const STUDIO_STATS = [
     { label: 'Experience', value: '8+ yrs' },
 ]
 
-const PARTNERS = ['Krati Gorani', 'Samarth Agrawal', 'Aishwarya Neema', 'Kamal Mehta']
+// Name, designation and a short line for each partner (change the text here)
+const PARTNERS = [
+    { name: 'Krati Gorani', role: 'Partner', about: 'Brings a contemporary outlook to the studio, with an openness to experimentation and evolving design methods.' },
+    { name: 'Samarth Agrawal', role: 'Partner', about: 'Part of the studio’s younger generation of architects, open to new ideas and changing client expectations.' },
+    { name: 'Aishwarya Neema', role: 'Partner', about: 'Brings fresh thinking to the studio, with an openness to experimentation and to changing client expectations.' },
+    { name: 'Kamal Mehta', role: 'Partner', about: 'Brings decades of architectural experience, particularly in navigating larger and more complex projects.' },
+]
 
 export default function About() {
     return (
@@ -120,13 +126,22 @@ export default function About() {
                             </figure>
                         </div>
                         <ol className="leadership-grid">
-                            {PARTNERS.map((name, index) => (
+                            {PARTNERS.map(({ name, role, about }, index) => (
                                 <li className="leadership-card" key={name}>
                                     <span className="leadership-card__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                                     <h3>{name}</h3>
+                                    <span className="leadership-card__role">{role}</span>
+                                    <p className="leadership-card__about">{about}</p>
                                 </li>
                             ))}
                         </ol>
+
+                        {/* A bracket joins the four partners, with "UDS" and a short line under it */}
+                        <div className="leadership-union">
+                            <div className="leadership-union__bracket" aria-hidden="true" />
+                            <h3 className="leadership-union__name">UDS</h3>
+                            <p className="leadership-union__text">Four partners, closely involved in the studio’s work, bringing together contemporary perspectives, new ideas and established architectural expertise.</p>
+                        </div>
                     </div>
                 </section>
 

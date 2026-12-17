@@ -41,6 +41,7 @@ const CROSSFADE_S = 3          // seconds that two songs overlap
 const FIRST_FADE_MS = 2200     // fade-in of the very first song
 const OFF_FADE_MS = 700
 const TITLE_SHOWN_MS = 3800    // how long the song name stays on the button
+const BUTTON_IDLE_MS = 2400    // phones: the button fades away after this long without a touch or a scroll
 const SETTLE_MS = 450          // a new section must stay under the middle of the screen this long
 const SESSION_KEY = 'uds-sound-visit'    // 'off' for the rest of this visit
 
@@ -77,6 +78,8 @@ export default function BackgroundMusic() {
     const wantsSound = useRef(wantsSoundNow())
     const playingRef = useRef(false)
     const titleTimer = useRef(0)
+    const btnRef = useRef(null)
+    const justWoke = useRef(false)                     // phones: the touch that only woke the hidden button
     const [playing, setPlaying] = useState(false)
     const [hint, setHint] = useState(false)            // sound is wanted but the browser has not allowed it yet
     const [shownTitle, setShownTitle] = useState('')   // the song name on the button, for a few seconds
@@ -283,7 +286,33 @@ export default function BackgroundMusic() {
         deck.current = { els: [null, null], active: -1, index: -1, handingOver: false, pausedByTab: false }
     }, [])
 
+    // Phones: the round button would sit on top of the text while reading, so it fades away
+    // after a short pause and comes back on a touch or a scroll (the CSS only hides it on small screens)
+    useEffect(() => {
+        const btn = btnRef.current
+        if (!btn) return undefined
+        let timer = 0
+        const wake = (e) => {
+            // A touch that only brings the hidden button back must not also press it
+            if (btn.dataset.idle && e && (e.type === 'touchstart' || e.type === 'pointerdown')) {
+                justWoke.current = true
+                setTimeout(() => { justWoke.current = false }, 600)
+            }
+            delete btn.dataset.idle
+            clearTimeout(timer)
+            timer = setTimeout(() => { btn.dataset.idle = '1' }, BUTTON_IDLE_MS)
+        }
+        wake()
+        const events = ['touchstart', 'pointerdown', 'scroll']
+        events.forEach((e) => window.addEventListener(e, wake, { passive: true }))
+        return () => {
+            clearTimeout(timer)
+            events.forEach((e) => window.removeEventListener(e, wake))
+        }
+    }, [])
+
     const toggle = () => {
+        if (justWoke.current) return
         if (playing) {
             wantsSound.current = false
             rememberChoice(false)
@@ -302,6 +331,7 @@ export default function BackgroundMusic() {
     return (
         <button
             type="button"
+            ref={btnRef}
             className={`bgm${playing ? ' bgm--on' : ''}${hint && !playing ? ' bgm--hint' : ''}`}
             onClick={toggle}
             aria-pressed={playing}

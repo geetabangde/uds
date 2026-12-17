@@ -16,11 +16,14 @@ const TILE_ROWS = { square: 3, tall: 4, xtall: 5 }
 
 const EASE = [0.16, 1, 0.3, 1]
 
+// The first cards load right away (no empty beige boxes on a phone); the rest load as you scroll
+const EAGER_CARDS = 8
+
 // The picture inside a card. It starts a little zoomed in and settles to its size
 // when the card scrolls into view (the "hidden" / "shown" variants come from the
 // card's reveal wrapper), and it drifts slowly against the scroll (parallax).
 // The <img> is taller than the frame so the drift never shows an edge.
-function ProjectMedia({ src, alt, tag, reduce, delay }) {
+function ProjectMedia({ src, alt, tag, reduce, delay, eager }) {
     const frameRef = useRef(null)
     const { scrollYProgress } = useScroll({ target: frameRef, offset: ['start end', 'end start'] })
     const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
@@ -33,7 +36,8 @@ function ProjectMedia({ src, alt, tag, reduce, delay }) {
                     src={src}
                     alt={alt}
                     className="yd-masonry__img"
-                    loading="lazy"
+                    loading={eager ? 'eager' : 'lazy'}
+                    decoding="async"
                     style={reduce ? undefined : { y }}
                     variants={{
                         hidden: { scale: 1.3 },
@@ -179,6 +183,7 @@ export default function Products() {
                                                     tag={project.tag}
                                                     reduce={reduceMotion}
                                                     delay={Math.min(index * 0.08, 0.4)}
+                                                    eager={index < EAGER_CARDS}
                                                 />
 
                                                 {/* Luxury Hover Overlay */}

@@ -228,7 +228,7 @@
     padding: 4px 10px;
     background-color: rgba(23, 23, 23, 0.85);
     color: var(--green, #4ade80);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     font-weight: 800;
@@ -412,7 +412,7 @@ body:has(.yd-masonry__card:hover) .c-dot {
 
     .yd-filter-btn {
         font-size: 12px;
-        padding: 10px 0;
+        padding: 13px 6px;
         white-space: nowrap;
     }
 

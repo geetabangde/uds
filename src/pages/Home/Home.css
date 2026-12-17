@@ -517,7 +517,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #111111;
-    padding: 8px 0;
+    padding: 10px 0;
     transition: color 0.28s, border-color 0.28s, gap 0.28s;
     white-space: nowrap;
     font-weight: 700;
@@ -650,6 +650,14 @@
 .pg-view-all:hover {
     gap: 16px;
     border-color: var(--white);
+}
+
+/* Phones: a taller area to tap (the line under the text stays where it is) */
+@media (max-width: 768px) {
+    .pg-view-all {
+        padding-block: 12px 9px;
+        font-size: 11px;
+    }
 }
 
 .projects-grid__cards {
@@ -1837,7 +1845,7 @@
 }
 
 .home-blog__all {
-    padding-block: 6px;
+    padding-block: 10px;
     border-bottom: 1px solid currentColor;
     font-size: 12px;
 }
@@ -2384,5 +2392,30 @@
     .svc-card__item {
         padding: 14px 0;
         min-height: 44px;
+    }
+}
+
+/* Phones: the small spaced-out labels were 8-10px, which is hard to read. 11px minimum. */
+@media (max-width: 768px) {
+    .text-cta,
+    .yode-hero__studio-tag span,
+    .yode-hero__counter,
+    .yode-hero__type,
+    .yode-hero__cta,
+    .yode-hero__scroll span,
+    .pg-eyebrow,
+    .pg-card__type,
+    .img-panel__tag,
+    .img-panel__link,
+    .wedo__eyebrow,
+    .wedo__all,
+    .lets-talk__btn,
+    .aw-row__cat,
+    .testi__hint span {
+        font-size: 11px;
+    }
+
+    .testi-card__loc {
+        font-size: 11px !important;
     }
 }
