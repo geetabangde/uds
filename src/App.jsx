@@ -110,10 +110,8 @@ function AnimatedRoutes({ homeIntroDone }) {
         <Route path="/careers" element={<Careers />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:slug" element={<BlogDetail />} />
-        {/*
         <Route path="/services/:slug" element={<ServiceDetail />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        */}
+        {/* <Route path="/portfolio" element={<Portfolio />} /> */}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>

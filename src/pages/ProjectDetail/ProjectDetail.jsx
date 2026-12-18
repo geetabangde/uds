@@ -9,7 +9,7 @@ import './ProjectDetail.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/* Title stays pinned on the left while the photos scroll past on the right */
+/* The property name stays pinned on the left; on the right the About text and the photos scroll past */
 function PinnedGallery({ project }) {
     const sectionRef = useRef(null)
     const panelRef = useRef(null)
@@ -44,11 +44,17 @@ function PinnedGallery({ project }) {
     return (
         <section className="pd-split" ref={sectionRef}>
             <div className="pd-split__panel" ref={panelRef}>
-                <h2 className="pd-split__title" ref={titleRef} style={{ '--longest': longestWord }}>{project.name}</h2>
+                <h1 className="pd-split__title" ref={titleRef} style={{ '--longest': longestWord }}>{project.name}</h1>
                 <p className="pd-split__sub">{project.eyebrow}</p>
             </div>
 
             <div className="pd-split__images">
+                {project.description && (
+                    <section className="pd-about" aria-labelledby="pd-about">
+                        <h2 id="pd-about" className="pd-about__label">About this property</h2>
+                        <p className="pd-about__text">{project.description}</p>
+                    </section>
+                )}
                 {project.images.map((src, i) => (
                     <div className="pd-split__block" key={src}>
                         <div className="pd-split__frame">
@@ -90,23 +96,6 @@ export default function ProjectDetail() {
                         alt={project.name}
                         onLoad={(e) => setPortraitCover(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
                     />
-                </div>
-
-                <div className="pd-wrap">
-                    <header className="pd-head">
-                        <div>
-                            <span className="pd-head__eyebrow">{project.eyebrow}</span>
-                            <h1 className="pd-head__title">{project.name}</h1>
-                        </div>
-                        <span className="pd-head__pill">{project.category}</span>
-                    </header>
-
-                    {project.description && (
-                        <section className="pd-intro" aria-labelledby="pd-about">
-                            <h2 id="pd-about" className="pd-intro__label">About this property</h2>
-                            <p className="pd-intro__text">{project.description}</p>
-                        </section>
-                    )}
                 </div>
 
                 <PinnedGallery project={project} />

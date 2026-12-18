@@ -24,86 +24,31 @@
     object-fit: contain;
 }
 
-.pd-wrap {
-    padding-inline: clamp(20px, 3.35vw, 64px);
+/* About this property: the first thing in the picture column, with the same side edges as the pictures */
+.pd-about {
+    padding: clamp(72px, 10vw, 140px) 24px clamp(28px, 3.4vw, 48px);
 }
 
-/* Title row */
-.pd-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    padding: clamp(56px, 7vw, 96px) 0 0;
-}
-
-.pd-head:last-child {
-    margin-bottom: clamp(48px, 6.5vw, 96px);
-}
-
-.pd-head__eyebrow {
-    display: block;
-    margin-bottom: 14px;
+.pd-about__label {
+    margin-bottom: 18px;
     color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
-.pd-head__title {
-    font-size: clamp(40px, 6.5vw, 84px);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    font-weight: 500;
-}
-
-.pd-head__pill {
-    padding: 0;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 600;
-}
-
-/* About this property */
-.pd-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
-    gap: clamp(24px, 4vw, 64px);
-    padding: clamp(48px, 6vw, 80px) 0 var(--space-section);
-}
-
-.pd-intro__label {
-    align-self: start;
     font-size: 12px;
     letter-spacing: 0.14em;
     line-height: 1.5;
     text-transform: uppercase;
+    font-weight: 600;
 }
 
-.pd-intro__label::after {
-    content: '';
-    display: none;
-    width: 36px;
-    height: 2px;
-    margin-top: 16px;
-    background: var(--white);
-}
-
-.pd-intro__text {
+.pd-about__text {
     color: var(--white);
-    font-size: clamp(17px, 1.6vw, 22px);
-    line-height: 1.7;
+    font-size: clamp(16px, 1.35vw, 20px);
+    line-height: 1.75;
 }
 
 /* Pinned title + scrolling photos */
 .pd-split {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 }
 
 .pd-split__panel {
@@ -118,7 +63,7 @@
 .pd-split__title {
     color: rgba(23, 23, 23, 0.65);
     /* --longest (set in JSX) keeps long names such as "Junomontena" inside the panel */
-    font-size: clamp(36px, min(7vw, (50vw - 128px) / (var(--longest) * 0.7)), 100px);
+    font-size: clamp(36px, min(7vw, (40vw - 128px) / (var(--longest) * 0.7)), 100px);
     line-height: 0.9;
     letter-spacing: -0.02em;
     text-transform: uppercase;
@@ -183,6 +128,10 @@
     .pd-split__block {
         padding: 12px 20px;
     }
+
+    .pd-about {
+        padding: 8px 20px 20px;
+    }
 }
 
 @media (max-width: 768px) {
@@ -192,24 +141,12 @@
         min-height: 280px;
     }
 
-    .pd-head {
-        padding: 32px 0 0;
-        gap: 12px;
-    }
-
-    .pd-head__title {
-        font-size: clamp(30px, 8.5vw, 56px);
-        overflow-wrap: break-word;
-    }
-
-    .pd-intro {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-        padding: 28px 0 36px;
-    }
-
     .pd-split__panel {
         padding: 24px 20px 20px;
+    }
+
+    .pd-about {
+        padding: 8px 20px 20px;
     }
 
     .pd-split__images {
