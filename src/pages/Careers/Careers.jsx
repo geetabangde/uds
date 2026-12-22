@@ -6,6 +6,7 @@ import Footer from '../../components/Footer/Footer'
 import { CAREERS_EMAIL, OPEN_POSITIONS } from '../../data/openPositions'
 import careersHeroImg from '../../assets/images/careers-hero.jpg'
 import './Careers.css'
+import useTouchImageMotion from '../../hooks/useTouchImageMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -259,6 +260,8 @@ function OpenPositionsSection() {
    MAIN COMPONENT
 ══════════════════════════════════════ */
 export default function Careers() {
+    useTouchImageMotion('.careers-hero__media img')
+
     return (
         <PageTransition>
             <CareersHero />

@@ -42,6 +42,7 @@ const FIRST_FADE_MS = 2200     // fade-in of the very first song
 const OFF_FADE_MS = 700
 const TITLE_SHOWN_MS = 3800    // how long the song name stays on the button
 const BUTTON_IDLE_MS = 2400    // phones: the button fades away after this long without a touch or a scroll
+const PROMPT_IDLE_MS = 9000    // phones: the "Turn sound on" prompt stays longer before it fades
 const SETTLE_MS = 450          // a new section must stay under the middle of the screen this long
 const SESSION_KEY = 'uds-sound-visit'    // 'off' for the rest of this visit
 
@@ -236,7 +237,11 @@ export default function BackgroundMusic() {
 
         async function attempt(e) {
             if (started) return
-            if (e && e.target && e.target.closest && e.target.closest('.bgm')) return   // the button handles its own clicks
+            // Already on (started with the button), or switched off by the visitor: stop watching
+            if (playingRef.current || !wantsSound.current) { started = true; stopListening(); return }
+            // The button handles its own clicks. composedPath() is used because the words inside
+            // the button may already have been swapped by the time this runs.
+            if (e && e.composedPath().some((el) => el.classList && el.classList.contains('bgm'))) return
             const now = Date.now()
             if (now - lastTry < 600) return
             lastTry = now
@@ -294,13 +299,14 @@ export default function BackgroundMusic() {
         let timer = 0
         const wake = (e) => {
             // A touch that only brings the hidden button back must not also press it
-            if (btn.dataset.idle && e && (e.type === 'touchstart' || e.type === 'pointerdown')) {
+            // (only when it really is hidden: on a desktop it stays visible and a click must work)
+            if (btn.dataset.idle && e && (e.type === 'touchstart' || e.type === 'pointerdown') && getComputedStyle(btn).pointerEvents === 'none') {
                 justWoke.current = true
                 setTimeout(() => { justWoke.current = false }, 600)
             }
             delete btn.dataset.idle
             clearTimeout(timer)
-            timer = setTimeout(() => { btn.dataset.idle = '1' }, BUTTON_IDLE_MS)
+            timer = setTimeout(() => { btn.dataset.idle = '1' }, playingRef.current || !wantsSound.current ? BUTTON_IDLE_MS : PROMPT_IDLE_MS)
         }
         wake()
         const events = ['touchstart', 'pointerdown', 'scroll']
@@ -340,8 +346,8 @@ export default function BackgroundMusic() {
             <span className="bgm__bars" aria-hidden="true">
                 <i /><i /><i /><i />
             </span>
-            <span className="bgm__label" key={playing ? shownTitle || 'on' : 'off'}>
-                {playing ? (shownTitle ? `Now playing · ${shownTitle}` : 'Sound on') : 'Sound off'}
+            <span className="bgm__label" key={playing ? shownTitle || 'on' : hint ? 'prompt' : 'off'}>
+                {playing ? (shownTitle ? `Now playing · ${shownTitle}` : 'Sound on') : hint ? 'Turn sound on' : 'Sound off'}
             </span>
         </button>
     )

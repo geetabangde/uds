@@ -58,6 +58,7 @@ const INITIAL_FORM = {
     country: 'INDIA',
     phone: '',
     email: '',
+    message: '',
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -156,6 +157,8 @@ export default function ConnectDrawer({ open, onClose }) {
                 'First name': form.firstName.trim(),
                 Phone: `${form.code} ${form.phone.trim()}`,
                 email,
+                // The message is optional: it is only added to the mail when something was written
+                ...(form.message.trim() ? { Message: form.message.trim() } : {}),
             })
             setSubmitted(true)
             setForm(INITIAL_FORM)
@@ -362,6 +365,20 @@ export default function ConnectDrawer({ open, onClose }) {
                                     />
                                     <label htmlFor="cd-email">EMAIL*</label>
                                     {shown('email') && <span id="cd-email-error" className="cd-field__error">{shown('email')}</span>}
+                                </div>
+
+                                <div className={`cd__field cd__field--area${form.message ? ' cd-field--filled' : ''}`}>
+                                    <textarea
+                                        id="cd-message"
+                                        name="message"
+                                        value={form.message}
+                                        onChange={handleChange}
+                                        placeholder=" "
+                                        rows={3}
+                                        maxLength={2000}
+                                        tabIndex={open ? 0 : -1}
+                                    />
+                                    <label htmlFor="cd-message">MESSAGE</label>
                                 </div>
 
                                 <div className="cd-actions">

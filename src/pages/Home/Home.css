@@ -109,11 +109,6 @@
     object-position: center;
 }
 
-/* The second copy waits, invisible, until the soft loop needs it */
-.yode-hero__video--next {
-    opacity: 0;
-}
-
 .yode-hero__animated-bg {
     position: absolute;
     inset: 0;
@@ -652,8 +647,8 @@
     border-color: var(--white);
 }
 
-/* Phones: a taller area to tap (the line under the text stays where it is) */
-@media (max-width: 768px) {
+/* Phones and iPads: a taller area to tap (the line under the text stays where it is) */
+@media (max-width: 1180px), (hover: none) {
     .pg-view-all {
         padding-block: 12px 9px;
         font-size: 11px;

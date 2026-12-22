@@ -63,7 +63,7 @@
 .pd-split__title {
     color: rgba(23, 23, 23, 0.65);
     /* --longest (set in JSX) keeps long names such as "Junomontena" inside the panel */
-    font-size: clamp(36px, min(7vw, (40vw - 128px) / (var(--longest) * 0.7)), 100px);
+    font-size: clamp(36px, min(7vw, (40vw - 128px) / (var(--longest) * 0.74)), 100px);
     line-height: 0.9;
     letter-spacing: -0.02em;
     text-transform: uppercase;
@@ -110,7 +110,26 @@
     object-fit: cover;
 }
 
-@media (max-width: 1024px) {
+/* iPads: the same pinned layout as the desktop, with less padding so long names still fit */
+@media (min-width: 768px) and (max-width: 1180px) {
+    .pd-split__panel {
+        padding: 0 24px;
+    }
+
+    .pd-split__title {
+        font-size: clamp(28px, min(7vw, (40vw - 48px) / (var(--longest) * 0.74)), 100px);
+    }
+
+    .pd-split__block {
+        padding: 10px 20px 10px 8px;
+    }
+
+    .pd-about {
+        padding: 96px 20px 28px 8px;
+    }
+}
+
+@media (max-width: 767px) {
     .pd-split {
         grid-template-columns: minmax(0, 1fr);
     }

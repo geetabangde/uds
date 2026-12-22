@@ -1,74 +1,67 @@
 import { Link } from 'react-router-dom'
-import logo from '../../assets/logo-dark.png'
 import './Footer.css'
 
 const FOOTER_LINKS = [
     { label: 'Home', path: '/' },
     { label: 'About', path: '/about' },
-    // { label: 'Services', path: '/services' },
     { label: 'Projects', path: '/projects' },
+    { label: 'Careers', path: '/careers' },
     { label: 'Contact', path: '/contact' },
 ]
 
+// url '#' = the link is not set yet (put the real address here)
 const SOCIAL = [
-    { label: 'Instagram', url: '#' },
+    {
+        label: 'Instagram',
+        url: '#',
+        icon: (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+            </svg>
+        ),
+    },
 ]
 
 export default function Footer() {
     return (
         <footer className="footer">
             <div className="container">
-                <div className="footer__top">
-                    <div className="footer__brand">
-                        <Link to="/" className="footer__logo" aria-label="UDS home">
-                            <img src={logo} alt="UDS" className="footer__logo-img" />
-                        </Link>
-                        <p className="footer__tagline">
-                            Crafting spaces that<br />inspire and endure.
-                        </p>
-                    </div>
-
-                    <nav className="footer__nav" aria-label="Footer navigation">
-                        <p className="footer__nav-title">Navigation</p>
-                        <ul>
-                            {FOOTER_LINKS.map(({ label, path }) => (
-                                <li key={path}>
-                                    <Link to={path} className="footer__nav-link">{label}</Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </nav>
-
-                    <div className="footer__social">
-                        <p className="footer__nav-title">Follow Us</p>
-                        <ul>
-                            {SOCIAL.map(({ label, url }) => (
-                                <li key={label}>
-                                    <a href={url} className="footer__nav-link" target="_blank" rel="noopener noreferrer">
-                                        {label}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    <div className="footer__contact">
-                        <p className="footer__nav-title">Contact</p>
+                <div className="footer__info">
+                    <p>Crafting spaces that inspire and endure.</p>
+                    <address>
+                        Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel, Mumbai, MH - 400013
+                    </address>
+                    <p>
                         <a href="mailto:careers@udsarch.com" className="footer__email">careers@udsarch.com</a>
-                        <address className="footer__address">
-                            Unit No. 1507B, 15th Floor, One Lodha Place, Senapati Bapat Marg, Lower Parel,<br /> 
-                            Mumbai, MH - 400013
-
-                          
-                        </address>
-                    </div>
+                    </p>
                 </div>
 
-                <div className="footer__divider" />
+                <ul className="footer__social" aria-label="Follow us">
+                    {SOCIAL.map(({ label, url, icon }) => (
+                        <li key={label}>
+                            <a
+                                href={url}
+                                className="footer__social-link"
+                                aria-label={label}
+                                target={url === '#' ? undefined : '_blank'}
+                                rel="noopener noreferrer"
+                            >
+                                {icon}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
 
                 <div className="footer__bottom">
-                    <p>© 2026 UDS — Unscrambled Design Studio. All rights reserved.</p>
-                    <p>Built with passion &amp; precision.</p>
+                    <p className="footer__copy">© 2026 UDS — Unscrambled Design Studio. All rights reserved.</p>
+                    <nav className="footer__links" aria-label="Footer navigation">
+                        {FOOTER_LINKS.map(({ label, path }) => (
+                            <Link key={path} to={path}>{label}</Link>
+                        ))}
+                    </nav>
+                    <p className="footer__credit">Built with passion &amp; precision.</p>
                 </div>
             </div>
         </footer>

@@ -1,140 +1,133 @@
+/* ══════════════════════════════════════
+   FOOTER
+   A short contact note, social icons, and a bar with the copyright and the links.
+══════════════════════════════════════ */
 .footer {
     background: var(--bg);
-    padding: clamp(28px, 3vw, 40px) 0 24px;
+    color: var(--white);
+    /* the bottom padding keeps the copyright line clear of the floating sound button */
+    padding: clamp(56px, 7vw, 96px) 0 72px;
 }
 
-.footer__top {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 2fr;
-    gap: 40px;
-}
-
-.footer__logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 12px;
-}
-
-.footer__logo-img {
-    display: block;
-    width: 44px;
-    height: auto;
-    object-fit: contain;
-}
-
-.footer__tagline {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--muted);
-}
-
-.footer__nav-title {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-    font-weight: 500;
-}
-
-.footer__nav ul,
-.footer__social ul {
+/* ── Contact note ── */
+.footer__info {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-}
-
-.footer__nav-link {
+    align-items: center;
+    gap: 8px;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
     font-size: 13px;
-    color: var(--muted);
-    transition: color 0.25s ease;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: var(--grey);
 }
 
-.footer__nav-link:hover {
+.footer__info address {
+    font-style: normal;
+}
+
+.footer__email {
+    display: inline-block;
+    padding: 6px 0;
+    color: var(--white);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease;
+}
+
+.footer__email:hover {
+    border-color: var(--white);
+}
+
+/* ── Social icons: dark circles ── */
+.footer__social {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #2b2a28;
+    color: var(--bg);
+    transition: transform 0.3s var(--expo), background 0.25s ease;
+}
+
+.footer__social-link:hover,
+.footer__social-link:focus-visible {
+    background: #000;
+    transform: translateY(-3px);
+}
+
+/* ── Bottom bar ── */
+.footer__bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: clamp(40px, 5vw, 72px);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
     color: var(--white);
 }
 
-.footer__email,
-.footer__phone {
-    display: block;
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 4px;
-    transition: color 0.25s ease;
+.footer__bottom p {
+    margin: 0;
+    color: inherit;
+    line-height: 1.4;
 }
 
-.footer__email:hover,
-.footer__phone:hover {
-    color: var(--green);
+.footer__credit {
+    text-align: right;
 }
 
-.footer__address {
-    font-size: 12px;
-    color: var(--muted);
-    font-style: normal;
-    line-height: 1.6;
-    margin-top: 8px;
-}
-
-.footer__divider {
-    height: 0;
-    background: none;
-    margin: 28px 0 0;
-}
-
-.footer__bottom {
+.footer__links {
     display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    letter-spacing: 0;
-    color: var(--muted);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 16px;
 }
 
+.footer__links a {
+    display: inline-block;
+    padding: 8px 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.25s ease;
+}
+
+.footer__links a:hover {
+    border-color: var(--white);
+}
+
+/* ── iPads and smaller laptops ── */
 @media (max-width: 1024px) {
-    .footer__top {
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
+    .footer__bottom {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .footer__credit {
+        text-align: center;
     }
 }
 
-@media (max-width: 768px) {
+/* ── Phones ── */
+@media (max-width: 640px) {
     .footer {
-        padding: 36px 0 28px;
-        border-top: 1px solid var(--line-soft);
+        padding: 48px 0 24px;
     }
 
-    .footer__top {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 20px;
-    }
-
-    .footer__brand,
-    .footer__contact {
-        grid-column: 1 / -1;
-    }
-
-    .footer__nav-link,
-    .footer__email,
-    .footer__phone {
-        display: inline-block;
-        padding: 8px 0;           /* about 36px tall: easy to tap */
-    }
-
-    .footer__nav ul,
-    .footer__social ul {
-        gap: 0;
-    }
-
-    .footer__divider {
-        margin: 24px 0 0;
-        height: 1px;
-        background: var(--line-soft);
-    }
-
-    .footer__bottom {
-        flex-direction: column;
-        gap: 6px;
-        padding-top: 18px;
+    .footer__links {
+        gap: 0 14px;
     }
 }

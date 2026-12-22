@@ -30,6 +30,7 @@ import mainProjectImg from '../../assets/images/268A9616-HDR.jpg'
 import projectViewImg2 from '../../assets/images/VIEWS/INTERIOR VIEW/FORMAL LIVING ROOM.JPG'
 import aboutStoryImg from '../../assets/images/VIEWS/5541-11-AR-3D-S1 YOGA.jpg'
 import './Home.css'
+import useTouchImageMotion from '../../hooks/useTouchImageMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -133,9 +134,8 @@ function TypedWords({ words }) {
 function Hero({ introReady = true }) {
     const heroRef = useRef(null)
     const parallaxRef = useRef(null)
-    const imgRef = useRef(null)          // the box that holds both copies of the video (zoom animation)
-    const videoARef = useRef(null)
-    const videoBRef = useRef(null)
+    const imgRef = useRef(null)          // the box that holds the video (zoom animation)
+    const videoRef = useRef(null)
     const titleRef = useRef(null)
     const overlayRef = useRef(null)
     const metaRef = useRef(null)
@@ -143,88 +143,40 @@ function Hero({ introReady = true }) {
     const wasReadyRef = useRef(introReady)
 
     useEffect(() => {
-        const a = videoARef.current
-        const b = videoBRef.current
-        if (!a || !b) return undefined
+        const video = videoRef.current
+        if (!video) return undefined
 
-        // Two copies of the video take turns. Just before the front copy ends, the other copy
-        // starts from the beginning and fades in over it. That way the loop point is a soft
-        // dissolve and never a stop, which is where browsers (Safari most of all) tend to stutter.
-        const OVERLAP = 0.9          // seconds the two copies overlap
-        let front = a
-        let back = b
         let started = false
-        let handingOver = false
-        let frame = 0
         const timers = []
 
         // Autoplay is only allowed for a muted video, so make sure it is muted, then start it
-        const play = (video) => {
+        const play = () => {
             video.muted = true
             video.defaultMuted = true
             const promise = video.play()
             if (promise && typeof promise.catch === 'function') promise.catch(() => {})
-            return promise
-        }
-
-        const handOver = () => {
-            handingOver = true
-            back.style.transition = 'none'
-            back.style.opacity = '0'
-            back.style.zIndex = '2'
-            front.style.zIndex = '1'
-            try { back.currentTime = 0 } catch { /* not ready: it starts from the beginning anyway */ }
-            const begin = () => {
-                back.style.transition = `opacity ${OVERLAP}s linear`
-                back.style.opacity = '1'
-                timers.push(setTimeout(() => {
-                    front.pause()
-                    front.style.transition = 'none'
-                    front.style.opacity = '0'
-                    try { front.currentTime = 0 } catch { /* ignore */ }
-                    ;[front, back] = [back, front]
-                    handingOver = false
-                }, OVERLAP * 1000 + 60))
-            }
-            const promise = play(back)
-            if (promise && typeof promise.then === 'function') promise.then(begin, () => { handingOver = false })
-            else begin()
-        }
-
-        // Look at the playing copy every frame (this is very light work)
-        const watch = () => {
-            frame = requestAnimationFrame(watch)
-            if (handingOver || front.paused || !front.duration) return
-            if (front.currentTime >= front.duration - OVERLAP - 0.3) handOver()
         }
 
         // Start only when the browser says it can play the whole video without stopping to
         // load more, so a slow connection does not make the start stutter (the poster is
         // shown meanwhile). If that never gets announced, start anyway after 2.5 seconds.
+        // The video plays once and then stays on its last picture (no loop).
         const start = () => {
             if (started) return
             started = true
-            play(a)
-            // Give the second copy the same file only now, so the video is not downloaded twice
-            timers.push(setTimeout(() => {
-                b.src = a.currentSrc || a.src
-                b.preload = 'auto'
-                b.load()
-            }, 1200))
-            frame = requestAnimationFrame(watch)
+            play()
         }
-        if (a.readyState >= 4) start()
-        a.addEventListener('canplaythrough', start)
+        if (video.readyState >= 4) start()
+        video.addEventListener('canplaythrough', start)
         timers.push(setTimeout(start, 2500))
 
         // An iPhone in Low Power Mode refuses to autoplay: the first touch starts the video
-        const onTouch = () => { if (front.paused && started) play(front) }
+        const onTouch = () => { if (started && video.paused && !video.ended) play() }
         window.addEventListener('pointerup', onTouch, { passive: true, once: true })
 
         return () => {
-            cancelAnimationFrame(frame)
             timers.forEach(clearTimeout)
-            a.removeEventListener('canplaythrough', start)
+            video.removeEventListener('canplaythrough', start)
             window.removeEventListener('pointerup', onTouch)
         }
     }, [])
@@ -349,22 +301,13 @@ function Hero({ introReady = true }) {
                     <div className="yode-hero__loop" ref={imgRef}>
                         <video
                             key={HERO_SOURCE}
-                            ref={videoARef}
+                            ref={videoRef}
                             className="yode-hero__video"
                             src={HERO_SOURCE}
                             poster={heroPoster}
                             muted
                             playsInline
                             preload="auto"
-                        />
-                        {/* The second copy for the soft loop; it gets its file later (see the effect above) */}
-                        <video
-                            ref={videoBRef}
-                            className="yode-hero__video yode-hero__video--next"
-                            muted
-                            playsInline
-                            preload="none"
-                            aria-hidden="true"
                         />
                     </div>
                 </div>
@@ -435,28 +378,29 @@ function StickyReveal() {
                     pin: stickyRef.current,
                     pinSpacing: false,
                 })
-
-                    ;[img1Ref, img2Ref].forEach(ref => {
-                        if (!ref.current) return
-                        gsap.fromTo(ref.current,
-                            { yPercent: -10 },
-                            {
-                                yPercent: 10, ease: 'none',
-                                scrollTrigger: {
-                                    trigger: ref.current.parentElement,
-                                    start: 'top bottom',
-                                    end: 'bottom top',
-                                    scrub: true,
-                                },
-                            }
-                        )
-                    })
             }, sectionRef)
 
             return () => ctx.revert()
         })
 
         mm.add('(prefers-reduced-motion: no-preference)', () => {
+            // The two studio pictures drift against the scroll (phones, iPads and desktop)
+            ;[img1Ref, img2Ref].forEach(ref => {
+                if (!ref.current) return
+                gsap.fromTo(ref.current,
+                    { yPercent: -8 },
+                    {
+                        yPercent: 8, ease: 'none',
+                        scrollTrigger: {
+                            trigger: ref.current.parentElement,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: true,
+                        },
+                    }
+                )
+            })
+
             STATS.forEach(({ val }, index) => {
                 const number = countRefs.current[index]
                 gsap.fromTo(number, { textContent: 1 }, {
@@ -1148,6 +1092,9 @@ function HomeBlog() {
 }
 
 export default function Home({ introReady = true }) {
+    // Phones and iPads: the pictures move with the scroll (they have no hover)
+    useTouchImageMotion('.pg-card__img-wrap img, .home-blog__media img, .svc-card__media img')
+
     return (
         <PageTransition noSlide>
             <Hero introReady={introReady} />

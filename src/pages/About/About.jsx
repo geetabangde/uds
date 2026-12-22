@@ -6,6 +6,7 @@ import aboutCollectiveImg from '../../assets/images/about-collective.jpg'
 import aboutMaterialsImg from '../../assets/images/about-materials.jpg'
 import aboutProcessImg from '../../assets/images/about-process.jpg'
 import aboutApproachImg from '../../assets/images/about-approach.jpg'
+import useTouchImageMotion from '../../hooks/useTouchImageMotion'
 import './About.css'
 
 const STUDIO_STATS = [
@@ -28,6 +29,8 @@ const PARTNERS = [
 ]
 
 export default function About() {
+    useTouchImageMotion('.about-hero__media img, .about-content__media img, .about-leadership__media img, .about-chapter__media img')
+
     return (
         <PageTransition noSlide>
             <main className="about-page">

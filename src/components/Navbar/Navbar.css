@@ -513,3 +513,20 @@
         opacity: 0;
     }
 }
+
+/* iPads and other touch screens: the header links keep their look but get a bigger area to tap */
+@media (hover: none), (pointer: coarse) {
+    .yn-nav__link,
+    .yn-nav__cta,
+    .yn-burger {
+        position: relative;
+    }
+
+    .yn-nav__link::before,
+    .yn-nav__cta::before,
+    .yn-burger::before {
+        content: '';
+        position: absolute;
+        inset: -12px -8px;
+    }
+}

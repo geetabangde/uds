@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import PageTransition from '../../components/PageTransition/PageTransition'
 import Footer from '../../components/Footer/Footer'
 import { getProjectDetail } from '../../data/projectDetails'
+import useTouchImageMotion from '../../hooks/useTouchImageMotion'
 import './ProjectDetail.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -19,7 +20,8 @@ function PinnedGallery({ project }) {
     useEffect(() => {
         const mm = gsap.matchMedia()
 
-        mm.add('(min-width: 1025px)', () => {
+        // iPads (upright too) and desktops: the name is pinned on the left; phones stack it
+        mm.add('(min-width: 768px)', () => {
             const section = sectionRef.current
             const whole = { trigger: section, start: 'top top', end: 'bottom bottom' }
 
@@ -72,6 +74,7 @@ export default function ProjectDetail() {
     const project = getProjectDetail(slug)
     // A tall (portrait) first photo is shown whole instead of being cropped to the wide banner
     const [portraitCover, setPortraitCover] = useState(false)
+    useTouchImageMotion('.pd-split__frame img', slug)
 
     if (!project) {
         return (

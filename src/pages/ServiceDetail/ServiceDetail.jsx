@@ -4,6 +4,7 @@ import SectionReveal from '../../components/SectionReveal/SectionReveal'
 import Footer from '../../components/Footer/Footer'
 import { SERVICES, PROCESS, getService } from '../../data/services'
 import { PORTFOLIO_PROJECTS } from '../../data/portfolioProjects'
+import useTouchImageMotion from '../../hooks/useTouchImageMotion'
 import './ServiceDetail.css'
 
 function Arrow() {
@@ -17,6 +18,7 @@ function Arrow() {
 export default function ServiceDetail() {
     const { slug } = useParams()
     const service = getService(slug)
+    useTouchImageMotion('.sd-hero__media img, .sd-work__media img', slug)
 
     if (!service) {
         return (
