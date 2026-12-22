@@ -282,6 +282,38 @@
     gap: 16px;
 }
 
+/* The hero button is a real button now: the music button with a music icon */
+.yode-hero__cta--sound {
+    appearance: none;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 13px 28px 13px 24px;
+}
+
+.yode-hero__cta--sound:hover {
+    gap: 14px;
+}
+
+.yode-hero__note {
+    flex-shrink: 0;
+}
+
+/* While the music plays the note beats softly */
+.yode-hero__cta--sound.is-playing .yode-hero__note {
+    animation: yode-note 1.2s ease-in-out infinite;
+}
+
+@keyframes yode-note {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.22) rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .yode-hero__cta--sound.is-playing .yode-hero__note {
+        animation: none;
+    }
+}
+
 .yode-hero__scroll {
     display: flex;
     flex-direction: column;

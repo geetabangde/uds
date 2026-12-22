@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import PageTransition from '../../components/PageTransition/PageTransition'
 import { gsap } from 'gsap'
@@ -31,6 +31,7 @@ import projectViewImg2 from '../../assets/images/VIEWS/INTERIOR VIEW/FORMAL LIVI
 import aboutStoryImg from '../../assets/images/VIEWS/5541-11-AR-3D-S1 YOGA.jpg'
 import './Home.css'
 import useTouchImageMotion from '../../hooks/useTouchImageMotion'
+import { soundStore, toggleSound } from '../../components/BackgroundMusic/soundStore'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -125,6 +126,46 @@ function TypedWords({ words }) {
             {word.slice(0, length)}
             <span className="typed-caret" />
         </>
+    )
+}
+
+/* ══════════════════════════════════════
+   HERO BUTTON: turn the music on (or off), with a music icon
+══════════════════════════════════════ */
+function SoundCta() {
+    const { playing } = useSyncExternalStore(soundStore.subscribe, soundStore.get)
+    const buttonRef = useRef(null)
+
+    // While this button is on the screen, the floating sound button waits (see BackgroundMusic.css)
+    useEffect(() => {
+        const button = buttonRef.current
+        if (!button || !('IntersectionObserver' in window)) return undefined
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) document.body.dataset.heroSound = '1'
+            else delete document.body.dataset.heroSound
+        }, { threshold: 0.6 })
+        observer.observe(button)
+        return () => {
+            observer.disconnect()
+            delete document.body.dataset.heroSound
+        }
+    }, [])
+
+    return (
+        <button
+            type="button"
+            ref={buttonRef}
+            className={`yode-hero__cta yode-hero__cta--sound${playing ? ' is-playing' : ''}`}
+            onClick={toggleSound}
+            aria-pressed={playing}
+        >
+            <svg className="yode-hero__note" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span>{playing ? 'SOUND ON' : 'TURN SOUND ON'}</span>
+        </button>
     )
 }
 
@@ -366,12 +407,7 @@ function Hero({ introReady = true }) {
                         {/* <span className="yode-hero__type">RESIDENTIAL</span> */}
                         {/* <span className="yode-hero__loc">Estepona, 2024</span> */}
                     </div>
-                    <Link to="/projects" className="yode-hero__cta">
-                        VIEW ALL PROJECTS
-                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-                            <path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                    </Link>
+                    <SoundCta />
                     <div className="yode-hero__scroll" aria-hidden="true">
                         <div className="yode-hero__scroll-bar" />
                         <span>SCROLL</span>

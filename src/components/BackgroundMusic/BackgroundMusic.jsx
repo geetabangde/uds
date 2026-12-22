@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { soundStore, SOUND_TOGGLE_EVENT } from './soundStore'
 import { SCENE_ORDER, SECTIONS, DEFAULT_SCENE, FALLBACK_SCENE, CHANGING_PAGES, OTHER_PAGES_SCENE } from './scenes'
 import './BackgroundMusic.css'
 
@@ -331,6 +332,16 @@ export default function BackgroundMusic() {
             play()
         }
     }
+
+    // Let the rest of the page (the hero button) see the state and press the button
+    const toggleRef = useRef(toggle)
+    toggleRef.current = toggle
+    useEffect(() => { soundStore.set({ playing, hint }) }, [playing, hint])
+    useEffect(() => {
+        const onToggle = () => toggleRef.current()
+        window.addEventListener(SOUND_TOGGLE_EVENT, onToggle)
+        return () => window.removeEventListener(SOUND_TOGGLE_EVENT, onToggle)
+    }, [])
 
     if (!TRACKS.length) return null   // no songs in the folder: no button either
 
