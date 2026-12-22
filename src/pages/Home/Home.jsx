@@ -96,6 +96,7 @@ function CityMarquee({ items, reverse = false }) {
    TYPED WORD — held, erased, then the next one is typed
 ══════════════════════════════════════ */
 const TITLE_WORDS = ['BESPOKE', 'TIMELESS', 'PERSONAL', 'LASTING']
+const TITLE_LINES = ['UDS', 'ARCHITECTS', 'LLP']   // the hero heading, one word per line
 
 function TypedWords({ words }) {
     // starts with the first word already written
@@ -222,6 +223,24 @@ function Hero({ introReady = true }) {
                 },
             })
 
+            /* the three heading lines slide sideways, each its own way, while the hero scrolls away */
+            if (!reduceMotion && titleRef.current) {
+                const drift = [-0.14, 0.07, 0.16]      // share of the screen width (minus = to the left)
+                titleRef.current.querySelectorAll('.yl').forEach((line, i) => {
+                    gsap.to(line, {
+                        x: () => window.innerWidth * drift[i],
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: heroRef.current,
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: 0.6,
+                            invalidateOnRefresh: true,
+                        },
+                    })
+                })
+            }
+
             /* progress bar animation */
             gsap.to(progressRef.current, {
                 scaleX: 1,
@@ -327,10 +346,16 @@ function Hero({ introReady = true }) {
                     <span className="yode-hero__counter-sep"> / 04</span>
                 </div> */}
 
-                <div className="yode-hero__title" ref={titleRef}>
-                    {'UDS ARCHITECTS LLP'.split('').map((ch, i) => (
-                        <span key={i} className={`yc${ch === ' ' ? ' yc-space' : ''}`}>
-                            {ch === ' ' ? '\u00A0' : ch}
+                {/* Three lines, stepping from the left to the right. Each line rises from behind a mask,
+                    and the lines slide sideways as the page scrolls (see the effects above). */}
+                <div className="yode-hero__title" ref={titleRef} role="heading" aria-level={1} aria-label="UDS Architects LLP">
+                    {TITLE_LINES.map((line, lineIndex) => (
+                        <span key={line} className={`yl yl--${lineIndex + 1}`} aria-hidden="true">
+                            <span className="yl__mask">
+                                {line.split('').map((ch, i) => (
+                                    <span key={i} className="yc">{ch}</span>
+                                ))}
+                            </span>
                         </span>
                     ))}
                 </div>
