@@ -96,7 +96,6 @@ function CityMarquee({ items, reverse = false }) {
    TYPED WORD — held, erased, then the next one is typed
 ══════════════════════════════════════ */
 const TITLE_WORDS = ['BESPOKE', 'TIMELESS', 'PERSONAL', 'LASTING']
-const TITLE_LINES = ['UDS', 'ARCHITECTS', 'LLP']   // the hero heading, one word per line
 
 function TypedWords({ words }) {
     // starts with the first word already written
@@ -223,19 +222,20 @@ function Hero({ introReady = true }) {
                 },
             })
 
-            /* the three heading lines slide sideways, each its own way, while the hero scrolls away */
+            /* the letters spread apart from the middle while the hero scrolls away
+               (xPercent, so it does not fight with the slide-in above) */
             if (!reduceMotion && titleRef.current) {
-                const drift = [-0.14, 0.07, 0.16]      // share of the screen width (minus = to the left)
-                titleRef.current.querySelectorAll('.yl').forEach((line, i) => {
-                    gsap.to(line, {
-                        x: () => window.innerWidth * drift[i],
+                const letters = [...titleRef.current.querySelectorAll('.yc')]
+                const middle = (letters.length - 1) / 2
+                letters.forEach((letter, i) => {
+                    gsap.to(letter, {
+                        xPercent: (i - middle) * 20,
                         ease: 'none',
                         scrollTrigger: {
                             trigger: heroRef.current,
                             start: 'top top',
                             end: 'bottom top',
                             scrub: 0.6,
-                            invalidateOnRefresh: true,
                         },
                     })
                 })
@@ -257,7 +257,7 @@ function Hero({ introReady = true }) {
             if (!wasReadyRef.current) {
                 if (titleRef.current) {
                     gsap.set(titleRef.current, { opacity: 0 })
-                    gsap.set(titleRef.current.querySelectorAll('.yc'), { y: '105%' })
+                    gsap.set(titleRef.current.querySelectorAll('.yc'), { opacity: 0, x: -36, filter: 'blur(14px)' })
                 }
                 if (metaRef.current) {
                     gsap.set(metaRef.current, { opacity: 0, y: 24 })
@@ -276,15 +276,22 @@ function Hero({ introReady = true }) {
             if (titleRef.current) {
                 gsap.set(titleRef.current, { opacity: 1 })
                 const chars = titleRef.current.querySelectorAll('.yc')
+                // The heading comes into focus from left to right: each letter slides in a little
+                // from the left while it sharpens out of a blur
                 gsap.fromTo(
                     chars,
-                    { y: reduceMotion ? '0%' : '105%' },
+                    reduceMotion
+                        ? { opacity: 1, x: 0, filter: 'blur(0px)' }
+                        : { opacity: 0, x: -36, filter: 'blur(14px)' },
                     {
-                        y: '0%',
-                        duration: reduceMotion ? 0 : 1.05,
-                        stagger: reduceMotion ? 0 : 0.02,
-                        ease: 'power4.out',
+                        opacity: 1,
+                        x: 0,
+                        filter: 'blur(0px)',
+                        duration: reduceMotion ? 0 : 1.2,
+                        stagger: reduceMotion ? 0 : 0.055,
+                        ease: 'power3.out',
                         delay: reduceMotion ? 0 : 0.15,
+                        clearProps: 'filter',
                     }
                 )
             }
@@ -346,16 +353,10 @@ function Hero({ introReady = true }) {
                     <span className="yode-hero__counter-sep"> / 04</span>
                 </div> */}
 
-                {/* Three lines, stepping from the left to the right. Each line rises from behind a mask,
-                    and the lines slide sideways as the page scrolls (see the effects above). */}
-                <div className="yode-hero__title" ref={titleRef} role="heading" aria-level={1} aria-label="UDS Architects LLP">
-                    {TITLE_LINES.map((line, lineIndex) => (
-                        <span key={line} className={`yl yl--${lineIndex + 1}`} aria-hidden="true">
-                            <span className="yl__mask">
-                                {line.split('').map((ch, i) => (
-                                    <span key={i} className="yc">{ch}</span>
-                                ))}
-                            </span>
+                <div className="yode-hero__title" ref={titleRef}>
+                    {'UDS ARCHITECTS LLP'.split('').map((ch, i) => (
+                        <span key={i} className={`yc${ch === ' ' ? ' yc-space' : ''}`}>
+                            {ch === ' ' ? '\u00A0' : ch}
                         </span>
                     ))}
                 </div>

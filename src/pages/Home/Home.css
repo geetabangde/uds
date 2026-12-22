@@ -204,40 +204,17 @@
 
 .yode-hero__title {
     font-family: 'Open Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    font-size: clamp(44px, 10vw, 160px);
+    font-size: clamp(32px, 6.4vw, 96px);
     font-weight: 500;
-    line-height: 0.86;
+    line-height: 0.9;
     letter-spacing: -0.04em;
     color: #fff;
     text-transform: uppercase;
+    text-align: center;
     white-space: nowrap;
     text-shadow: 0 3px 24px rgba(0, 0, 0, 0.45);
-    padding: 0 0 clamp(12px, 1.6vw, 24px);
-    display: flex;
-    flex-direction: column;
-    gap: 0.04em;
-}
-
-/* Three lines that step from the left to the right */
-.yl {
+    padding: 0 0 28px;
     display: block;
-    align-self: flex-start;
-    will-change: transform;
-}
-
-.yl--2 {
-    align-self: center;
-}
-
-.yl--3 {
-    align-self: flex-end;
-}
-
-/* The mask: each letter rises from behind the bottom edge of its line */
-.yl__mask {
-    display: block;
-    overflow: hidden;
-    padding: 0.02em 0;
 }
 
 .yc {
@@ -1407,8 +1384,8 @@
     }
 
     .yode-hero__title {
-        font-size: clamp(40px, 14.3vw, 110px);
-        padding: 0 0 14px;
+        font-size: clamp(22px, 6.8vw, 44px);
+        padding: 0 0 18px;
     }
 
     .yode-hero__foot {
