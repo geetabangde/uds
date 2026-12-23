@@ -198,18 +198,38 @@ function Hero({ introReady = true }) {
             if (promise && typeof promise.catch === 'function') promise.catch(() => {})
         }
 
-        // Start only when the browser says it can play the whole video without stopping to
-        // load more, so a slow connection does not make the start stutter (the poster is
-        // shown meanwhile). If that never gets announced, start anyway after 2.5 seconds.
-        // The video plays once and then stays on its last picture (no loop).
+        // The music comes first: the video waits until the music is playing (plus a short head
+        // start for the music). A browser only lets music start after a click or tap, or on a site
+        // it already trusts; if the music has not started after 3 seconds the video starts anyway,
+        // so nobody stares at the still picture. The poster is shown while the video waits.
+        // The video also waits until the browser can play it through without stopping to load more.
+        // It plays once and then stays on its last picture (no loop).
+        const MUSIC_HEAD_START_MS = 900
+        const MUSIC_WAIT_MS = 3000
+        let loaded = video.readyState >= 4
+        let musicHadHeadStart = false
+        let gaveUpWaiting = false
+        let musicTimer = 0
+
         const start = () => {
             if (started) return
             started = true
             play()
         }
-        if (video.readyState >= 4) start()
-        video.addEventListener('canplaythrough', start)
-        timers.push(setTimeout(start, 2500))
+        const maybeStart = () => {
+            if (started) return
+            if (gaveUpWaiting || (loaded && musicHadHeadStart)) start()
+        }
+        const watchMusic = () => {
+            if (!soundStore.get().playing || musicTimer) return
+            musicTimer = setTimeout(() => { musicHadHeadStart = true; maybeStart() }, MUSIC_HEAD_START_MS)
+        }
+        const onLoaded = () => { loaded = true; maybeStart() }
+
+        video.addEventListener('canplaythrough', onLoaded)
+        const unwatchMusic = soundStore.subscribe(watchMusic)
+        watchMusic()
+        timers.push(setTimeout(() => { gaveUpWaiting = true; maybeStart() }, MUSIC_WAIT_MS))
 
         // An iPhone in Low Power Mode refuses to autoplay: the first touch starts the video
         const onTouch = () => { if (started && video.paused && !video.ended) play() }
@@ -217,7 +237,9 @@ function Hero({ introReady = true }) {
 
         return () => {
             timers.forEach(clearTimeout)
-            video.removeEventListener('canplaythrough', start)
+            clearTimeout(musicTimer)
+            unwatchMusic()
+            video.removeEventListener('canplaythrough', onLoaded)
             window.removeEventListener('pointerup', onTouch)
         }
     }, [])
@@ -1154,8 +1176,10 @@ function HomeBlog() {
 }
 
 export default function Home({ introReady = true }) {
-    // Phones and iPads: the pictures move with the scroll (they have no hover)
-    useTouchImageMotion('.pg-card__img-wrap img, .home-blog__media img, .svc-card__media img')
+    // The featured projects: each picture settles into place as it scrolls up (on every screen).
+    // The blog and service pictures do the same on phones and iPads, which have no hover.
+    useTouchImageMotion('.pg-card__img-wrap img', undefined, { everywhere: true })
+    useTouchImageMotion('.home-blog__media img, .svc-card__media img')
 
     return (
         <PageTransition noSlide>
