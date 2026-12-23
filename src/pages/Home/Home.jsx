@@ -140,6 +140,9 @@ function SoundCta() {
     useEffect(() => {
         const button = buttonRef.current
         if (!button || !('IntersectionObserver' in window)) return undefined
+        // The page opens on the hero, so hide the floating button straight away (no dark glass
+        // pill over the video while the observer below starts); the observer corrects it at once
+        document.body.dataset.heroSound = '1'
         const observer = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting) document.body.dataset.heroSound = '1'
             else delete document.body.dataset.heroSound
@@ -320,7 +323,7 @@ function Hero({ introReady = true }) {
             if (!wasReadyRef.current) {
                 if (titleRef.current) {
                     gsap.set(titleRef.current, { opacity: 0 })
-                    gsap.set(titleRef.current.querySelectorAll('.yc'), { opacity: 0, x: -36, filter: 'blur(14px)' })
+                    gsap.set(titleRef.current.querySelectorAll('.yc'), { opacity: 0, x: -36 })
                 }
                 if (metaRef.current) {
                     gsap.set(metaRef.current, { opacity: 0, y: 24 })
@@ -339,22 +342,18 @@ function Hero({ introReady = true }) {
             if (titleRef.current) {
                 gsap.set(titleRef.current, { opacity: 1 })
                 const chars = titleRef.current.querySelectorAll('.yc')
-                // The heading comes into focus from left to right: each letter slides in a little
-                // from the left while it sharpens out of a blur
+                // The heading comes in from left to right: each letter slides in a little from the
+                // left while it fades up. No blur, so the letters stay crisp over the video.
                 gsap.fromTo(
                     chars,
-                    reduceMotion
-                        ? { opacity: 1, x: 0, filter: 'blur(0px)' }
-                        : { opacity: 0, x: -36, filter: 'blur(14px)' },
+                    reduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -36 },
                     {
                         opacity: 1,
                         x: 0,
-                        filter: 'blur(0px)',
-                        duration: reduceMotion ? 0 : 1.2,
+                        duration: reduceMotion ? 0 : 1.0,
                         stagger: reduceMotion ? 0 : 0.055,
                         ease: 'power3.out',
                         delay: reduceMotion ? 0 : 0.15,
-                        clearProps: 'filter',
                     }
                 )
             }
